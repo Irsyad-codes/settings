@@ -1,3 +1,11 @@
+raye-settings (2.1.1~dev2) resolute; urgency=medium
+
+  * Raye's own icons can be chosen again after another icon theme.
+  * Taskbar items: icons that Raye always shows itself no longer have a switch
+    that jumps back.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Wed, 30 Dec 2026 12:08:58 +0000
+
 raye-settings (2.1.1~dev1) resolute; urgency=medium
 
   * A drop-down list always opens with all its rows, never as a thin empty
