@@ -486,7 +486,15 @@ private Q_SLOTS:
         };
         QCOMPARE(after(QStringLiteral("Tidy")), QStringLiteral("Tidy"));
         QCOMPARE(after(QStringLiteral("Raye-Dark")), QStringLiteral("Raye"));
+        // back from a theme that brought its own icons: they go with it,
+        // but icons the person chose under that theme stay
+        const QString breeze = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/plasma/look-and-feel/org.kde.breezedark.desktop");
+        writeFile(breeze + QStringLiteral("/contents/defaults"), "[kdeglobals][Icons]\nTheme=breeze-dark\n");
+        KSharedConfig::openConfig(QStringLiteral("kdeglobals"))->group(QStringLiteral("KDE")).writeEntry("LookAndFeelPackage", "org.kde.breezedark.desktop");
+        QCOMPARE(after(QStringLiteral("breeze-dark")), QStringLiteral("Raye"));
+        QCOMPARE(after(QStringLiteral("Tidy")), QStringLiteral("Tidy"));
         qputenv("PATH", path);
+        QVERIFY(QDir(breeze).removeRecursively());
         QVERIFY(QDir(day).removeRecursively());
     }
 

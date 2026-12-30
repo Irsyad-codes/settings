@@ -201,6 +201,18 @@ private Q_SLOTS:
         QVERIFY(packs.packs().at(0).toMap().value(QStringLiteral("current")).toBool());
     }
 
+    // another theme brought its own icons: Raye's are not the ones in use,
+    // and can be chosen again
+    void backToRayesFromAnotherTheme()
+    {
+        IconPacks packs;
+        IconPacks::write(QStringLiteral("breeze-dark"));
+        QVERIFY(!packs.packs().at(0).toMap().value(QStringLiteral("current")).toBool());
+        packs.use(QString());
+        QVERIFY(IconPacks::isRayes(IconPacks::current()));
+        QVERIFY(packs.packs().at(0).toMap().value(QStringLiteral("current")).toBool());
+    }
+
 private:
     void goodTar()
     {

@@ -80,6 +80,8 @@ public:
     static QStringList swatchColors();
     // the person's own accent wins over the colour of the look; off with a reset
     static void setAccentChosen(bool chosen);
+    // the icons a look-and-feel theme names, "" when it names none
+    static QString iconsOfTheme(const QString &id);
     static QVariantList scanThemes(const QStringList &folders, const QString &current);
     // "dark" or "light" for a colour scheme name and its window colour
     static QString modeOf(const QString &scheme, const QColor &window);

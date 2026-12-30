@@ -89,6 +89,17 @@ int AppearanceSettings::swatchIndex(const QColor &color) const
     return -1;
 }
 
+QString AppearanceSettings::iconsOfTheme(const QString &id)
+{
+    if (id.isEmpty() || id.contains(QLatin1Char('/')))
+        return {};
+    const QString file = QStandardPaths::locate(QStandardPaths::GenericDataLocation,
+                                                QLatin1String("plasma/look-and-feel/") + id + QLatin1String("/contents/defaults"));
+    if (file.isEmpty())
+        return {};
+    return KConfig(file, KConfig::SimpleConfig).group(QStringLiteral("kdeglobals")).group(QStringLiteral("Icons")).readEntry("Theme", QString());
+}
+
 QVariantList AppearanceSettings::scanThemes(const QStringList &folders, const QString &current)
 {
     struct Theme {
@@ -229,7 +240,10 @@ bool AppearanceSettings::applyTheme(const QString &id)
     // a theme brings its own accent: keep the one the user chose
     const bool automatic = accentFromWallpaper();
     const QColor accent = accentColor();
-    const QString icons = IconPacks::current();
+    // the icons the last theme brought go with it; those the person chose stay
+    const QString last = globals()->group(QStringLiteral("KDE")).readEntry("LookAndFeelPackage", night);
+    const QString now = IconPacks::current();
+    const QString icons = now == iconsOfTheme(last) ? QString() : now;
     m_applying = true;
     Q_EMIT changed();
     auto *process = new QProcess(this);

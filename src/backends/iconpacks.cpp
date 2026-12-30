@@ -422,6 +422,8 @@ QVariantList IconPacks::packs() const
 {
     const QString now = current();
     QVariantList list;
+    // icons that are neither Raye's nor a pack (another theme brought them):
+    // no card is the one in use, so Raye's own can be chosen
     bool found = false;
     const QStringList folders = QDir(iconsHome()).entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name | QDir::IgnoreCase);
     for (const QString &id : folders) {
@@ -435,7 +437,7 @@ QVariantList IconPacks::packs() const
                             {QStringLiteral("current"), id == now},
                             {QStringLiteral("picture"), folderPicture(path, index)}};
     }
-    list.prepend(QVariantMap{{QStringLiteral("id"), QString()}, {QStringLiteral("name"), QString()}, {QStringLiteral("current"), !found}});
+    list.prepend(QVariantMap{{QStringLiteral("id"), QString()}, {QStringLiteral("name"), QString()}, {QStringLiteral("current"), !found && (now.isEmpty() || isRayes(now))}});
     return list;
 }
 
