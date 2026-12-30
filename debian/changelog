@@ -1,3 +1,13 @@
+raye-settings (2.1.1~dev3) resolute; urgency=medium
+
+  * NVIDIA drivers can be installed again when Ubuntu has a newer one than
+    Raye's kernel modules fit: the version that fits is taken. A driver is
+    only offered when there is one.
+  * When a driver cannot be installed, Settings says why, and no longer always
+    blames the internet connection. It waits for another install to end.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Wed, 30 Dec 2026 17:52:00 +0000
+
 raye-settings (2.1.1~dev2) resolute; urgency=medium
 
   * Raye's own icons can be chosen again after another icon theme.
