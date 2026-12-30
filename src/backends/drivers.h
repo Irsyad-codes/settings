@@ -117,6 +117,10 @@ public:
                                       const QString &kernel = QString(), const QStringList &available = {},
                                       const QStringList &nvidiaGpus = {});
     static QStringList parseNvidiaLspci(const QString &output);
+    // everything installed that belongs to an NVIDIA driver, and only to it.
+    // Its modules and nvidia-kernel-common have to go with it: that one keeps
+    // the built-in driver from starting
+    static QStringList partsOf(const QString &driver, const QStringList &installed);
     // `raye-driver-fit packages`: "name;version;arch" lines -> PackageKit ids
     static QStringList parsePlan(const QString &output);
     // "linux-modules-nvidia-580-open-raye" -> "nvidia-driver-580-open", "" for others
@@ -143,7 +147,8 @@ private:
     void run(const DriverEntry &entry, bool installing);
     void refreshLists(const DriverEntry &entry);
     void plan(const DriverEntry &entry);
-    void resolve(const DriverEntry &entry, bool installing);
+    void findParts(const DriverEntry &entry);
+    void resolve(const QStringList &names, bool installing);
     void change(const QStringList &ids, bool installing);
     // true: the other install gets some more time and `again` runs after it
     bool waitFor(const QString &reason, const std::function<void()> &again);

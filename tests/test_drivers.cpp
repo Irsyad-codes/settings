@@ -187,6 +187,24 @@ private Q_SLOTS:
         QVERIFY(DriverUpdates::parsePlan(QStringLiteral("a-package;1;amd64\nE: broken\n")).isEmpty());
     }
 
+    void aDriverGoesWithAllItsParts()
+    {
+        const QStringList installed{QStringLiteral("nvidia-driver-595-open"), QStringLiteral("linux-modules-nvidia-595-open-raye"),
+                                    QStringLiteral("linux-modules-nvidia-595-open-7.3.8-r1-raye"), QStringLiteral("nvidia-kernel-common-595"),
+                                    QStringLiteral("nvidia-kernel-source-595-open"), QStringLiteral("nvidia-firmware-595-595.112.07"),
+                                    QStringLiteral("libnvidia-gl-595"), QStringLiteral("xserver-xorg-video-nvidia-595"),
+                                    QStringLiteral("nvidia-settings"), QStringLiteral("nvidia-prime")};
+        // another branch, and what every graphics card uses
+        const QStringList others{QStringLiteral("libnvidia-gl-580"), QStringLiteral("linux-modules-nvidia-580-open-raye"),
+                                 QStringLiteral("linux-firmware-nvidia-graphics"), QStringLiteral("libnvidia-egl-wayland1"),
+                                 QStringLiteral("nvidia-firmware-580-580.196.07"), QStringLiteral("my-nvidia-595-tool")};
+        QCOMPARE(DriverUpdates::partsOf(QStringLiteral("nvidia-driver-595-open"), installed + others), installed);
+        // half of it is installed
+        QCOMPARE(DriverUpdates::partsOf(QStringLiteral("nvidia-driver-595-open"), {}), QStringList{QStringLiteral("nvidia-driver-595-open")});
+        // not an NVIDIA driver
+        QCOMPARE(DriverUpdates::partsOf(QStringLiteral("bcmwl-kernel-source"), installed), QStringList{QStringLiteral("bcmwl-kernel-source")});
+    }
+
     void theReasonOfAFailure()
     {
         using T = PackageKit::Transaction;

@@ -177,6 +177,21 @@ QStringList DriverUpdates::packagesOf(const DriverEntry &entry)
     return packages;
 }
 
+QStringList DriverUpdates::partsOf(const QString &driver, const QStringList &installed)
+{
+    QStringList parts{driver};
+    const QString branch = nvidiaBranch(driver);
+    if (branch.isEmpty())
+        return parts;
+    const QRegularExpression part(QStringLiteral("^(linux-modules-nvidia-%1-.+|(lib)?nvidia-(.+-)?%1(-.+)?|xserver-xorg-video-nvidia-%1"
+                                                 "|nvidia-settings|nvidia-prime)$").arg(branch));
+    for (const QString &name : installed) {
+        if (part.match(name).hasMatch() && !parts.contains(name))
+            parts << name;
+    }
+    return parts;
+}
+
 QStringList DriverUpdates::parsePlan(const QString &output)
 {
     QStringList ids;
@@ -501,7 +516,30 @@ void DriverUpdates::run(const DriverEntry &entry, bool installing)
     if (installing)
         refreshLists(DriverEntry(entry));
     else
-        resolve(DriverEntry(entry), false);
+        findParts(DriverEntry(entry));
+}
+
+void DriverUpdates::findParts(const DriverEntry &entry)
+{
+    if (!isNvidia(entry.package)) {
+        resolve(packagesOf(entry), false);
+        return;
+    }
+    QProcess *query = start(this, QStringLiteral("dpkg-query"),
+                            {QStringLiteral("-W"), QStringLiteral("-f"), QStringLiteral("${Package} ${db:Status-Abbrev}\\n"),
+                             QStringLiteral("*nvidia*")});
+    m_process = query;
+    connect(query, &QProcess::finished, this, [this, query, entry] {
+        const QStringList installed = parseInstalled(QString::fromUtf8(query->readAllStandardOutput()));
+        query->deleteLater();
+        resolve(partsOf(entry.package, installed), false);
+    });
+    connect(query, &QProcess::errorOccurred, this, [this, query](QProcess::ProcessError error) {
+        if (error == QProcess::FailedToStart) {
+            query->deleteLater();
+            done(false, QStringLiteral("other"));
+        }
+    });
 }
 
 bool DriverUpdates::waitFor(const QString &reason, const std::function<void()> &again)
@@ -537,7 +575,7 @@ void DriverUpdates::refreshLists(const DriverEntry &entry)
 void DriverUpdates::plan(const DriverEntry &entry)
 {
     if (driverOf(entry.modules).isEmpty()) {
-        resolve(entry, true);
+        resolve(packagesOf(entry), true);
         return;
     }
     // the driver, its modules, then the rest: the order packagesOf() has
@@ -547,7 +585,7 @@ void DriverUpdates::plan(const DriverEntry &entry)
         // an older raye-base
         if (error == QProcess::FailedToStart) {
             fit->deleteLater();
-            resolve(entry, true);
+            resolve(packagesOf(entry), true);
         }
     });
     connect(fit, &QProcess::finished, this, [this, fit](int exitCode, QProcess::ExitStatus status) {
@@ -564,13 +602,16 @@ void DriverUpdates::plan(const DriverEntry &entry)
 }
 
 // names to package ids first, then the change itself
-void DriverUpdates::resolve(const DriverEntry &entry, bool installing)
+void DriverUpdates::resolve(const QStringList &names, bool installing)
 {
     auto ids = std::make_shared<QStringList>();
     auto code = std::make_shared<int>(-1);
     auto said = std::make_shared<QString>();
-    const auto filter = installing ? PackageKit::Transaction::FilterNotInstalled : PackageKit::Transaction::FilterInstalled;
-    PackageKit::Transaction *t = PackageKit::Daemon::resolve(packagesOf(entry), filter | PackageKit::Transaction::FilterArch);
+    // the 32-bit libraries for games are taken out too
+    const PackageKit::Transaction::Filters filter = installing
+        ? PackageKit::Transaction::FilterNotInstalled | PackageKit::Transaction::FilterArch
+        : PackageKit::Transaction::Filters(PackageKit::Transaction::FilterInstalled);
+    PackageKit::Transaction *t = PackageKit::Daemon::resolve(names, filter);
     m_transaction = t;
     connect(t, &PackageKit::Transaction::package, this, [ids](PackageKit::Transaction::Info, const QString &id, const QString &) {
         *ids << id;
@@ -579,10 +620,10 @@ void DriverUpdates::resolve(const DriverEntry &entry, bool installing)
         *code = error;
         *said = details;
     });
-    connect(t, &PackageKit::Transaction::finished, this, [this, ids, code, said, entry, installing](PackageKit::Transaction::Exit exit) {
+    connect(t, &PackageKit::Transaction::finished, this, [this, ids, code, said, names, installing](PackageKit::Transaction::Exit exit) {
         if (exit == PackageKit::Transaction::ExitSuccess && !ids->isEmpty())
             change(*ids, installing);
-        else if (!waitFor(reasonOf(*code), [this, entry, installing] { resolve(entry, installing); }))
+        else if (!waitFor(reasonOf(*code), [this, names, installing] { resolve(names, installing); }))
             done(false, reasonOf(*code), *said);
     });
 }
