@@ -11963,6 +11963,12 @@ msgctxt "@info"
 msgid "Made by the Raye Linux contributors and the free software community."
 msgstr "Realizzato dai collaboratori di Raye Linux e dalla comunità del software libero."
 
+#: src/qml/pages/system/AboutRayeDialog.qml
+#, kde-format
+msgctxt "@info %1 the name of a person"
+msgid "Sounds by %1."
+msgstr "Suoni di %1."
+
 # Machine translation (2026-12), please review.
 #: src/qml/pages/system/AboutRayeDialog.qml:54
 #, kde-format

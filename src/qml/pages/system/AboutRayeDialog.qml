@@ -53,6 +53,7 @@ ContentDialog {
             dialog.device && dialog.device.kernelRelease !== ""
                 ? i18nc("@info %1 kernel release", "Kernel %1", dialog.device.kernelRelease) : "",
             i18nc("@info", "Made by the Raye Linux contributors and the free software community."),
+            i18nc("@info %1 the name of a person", "Sounds by %1.", "elivr6560"),
             i18nc("@info", "Raye Linux is free software: no activation and no product key.")
         ]
         delegate: Text {
