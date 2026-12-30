@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Buttons one below another at the right of a page are one column: the same
-// width, the same right edge, no cut word. Every page is opened, with its
+// width, the same right edge, no cut word. Switches, lists and sliders end
+// at that edge too. Every page is opened, with its
 // groups unfolded, and only what is on the screen is measured.
 #include <KLocalizedContext>
 #include <KLocalizedString>
@@ -77,6 +78,32 @@ QList<Shown> rightButtons(QQuickItem *root)
     // what stands on the left (under a banner, a wrapped row) is no column at the right
     all.removeIf([](const Shown &one) { return one.rect.right() < s_width * 0.6; });
     return all;
+}
+
+// where the controls of the rows end, but for those under their text
+QStringList unevenEnds(QQuickItem *root)
+{
+    QList<QQuickItem *> items;
+    walk(root, items);
+    QStringList said;
+    QList<qreal> ends;
+    for (QQuickItem *item : std::as_const(items)) {
+        if (!item->property("beforeChevron").isValid() || isApart(item))
+            continue;
+        QQuickItem *row = item->parentItem();
+        while (row && !row->property("title").isValid())
+            row = row->parentItem();
+        if (!row || row->property("wrapped").toBool() || row->property("stacked").toBool())
+            continue;
+        QList<QQuickItem *> inside;
+        walk(item, inside);
+        if (std::none_of(inside.begin(), inside.end(), [](QQuickItem *one) { return one->inherits("QQuickControl"); }))
+            continue;
+        ends << item->mapRectToScene(QRectF(0, 0, item->width(), item->height())).right();
+        said << QStringLiteral("%1 [ends at %2]").arg(row->property("title").toString()).arg(ends.last(), 0, 'f', 0);
+    }
+    const bool even = std::all_of(ends.begin(), ends.end(), [&](qreal end) { return qAbs(end - ends.first()) <= s_same; });
+    return even ? QStringList() : QStringList{QStringLiteral("controls: ") + said.join(QStringLiteral(", "))};
 }
 
 QStringList uneven(const QList<Shown> &buttons)
@@ -198,6 +225,81 @@ private Q_SLOTS:
         QCOMPARE(shown().first().rect.right(), edge);
     }
 
+    // a page without buttons: a switch, a list in a group, a row that is not there
+    void controlsWithoutButtons()
+    {
+        QQuickView view;
+        view.engine()->rootContext()->setContextObject(new KLocalizedContext(view.engine()));
+        QQmlComponent component(view.engine());
+        component.setData(R"(
+            import QtQuick
+            import org.raye.settings
+            PageScaffold {
+                width: 1008; height: 900; title: "Test"
+                property bool grouped: true
+                ToggleCard { objectName: "one"; title: "One" }
+                SliderCard { title: "Two" }
+                Expander {
+                    objectName: "group"; title: "Three"; visible: grouped
+                    ExpanderRow { title: "Four"; ComboBox { model: ["a", "b"] } }
+                    ExpanderRow { title: "Five"; NotificationsCheckBox { objectName: "check"; text: "Five"; contentItem: Item {} } }
+                }
+            })", QUrl(QStringLiteral("qrc:/qt/qml/org/raye/settings/pages/Rows.qml")));
+        QScopedPointer<QObject> made(component.create(view.engine()->rootContext()));
+        auto *page = qobject_cast<QQuickItem *>(made.data());
+        QVERIFY2(page, qPrintable(component.errorString()));
+        view.resize(s_width, 900);
+        page->setParentItem(view.contentItem());
+        view.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&view));
+
+        auto *card = page->findChild<QQuickItem *>(QStringLiteral("one"));
+        QVERIFY(card);
+        const auto inset = [card] { return card->property("controlInset").toReal(); };
+        // a closed group counts, or opening it would move the switch
+        QTRY_VERIFY(inset() > 0);
+        page->findChild<QQuickItem *>(QStringLiteral("group"))->setProperty("expanded", true);
+        QTest::qWait(400);
+        QCOMPARE(unevenEnds(page), QStringList());
+        // a check box that draws no text keeps no room for one
+        QCOMPARE(page->findChild<QQuickItem *>(QStringLiteral("check"))->width(), 20);
+        // no arrow on the page: no room kept for one
+        page->setProperty("grouped", false);
+        QTRY_COMPARE(inset(), 0);
+        QCOMPARE(unevenEnds(page), QStringList());
+    }
+
+    // a long list in the smallest window stays inside its row
+    void smallestWindow()
+    {
+        KLocalizedString::setLanguages({QStringLiteral("fr")});
+        QQuickView view;
+        view.engine()->rootContext()->setContextObject(new KLocalizedContext(view.engine()));
+        view.setResizeMode(QQuickView::SizeRootObjectToView);
+        view.resize(520, 3000);
+        view.setSource(QUrl(QStringLiteral("qrc") + s_module + QStringLiteral("pages/personalization/TaskbarPage.qml")));
+        QCOMPARE(view.status(), QQuickView::Ready);
+        view.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&view));
+        QList<QQuickItem *> items;
+        walk(view.rootObject(), items);
+        for (QQuickItem *item : std::as_const(items))
+            if (item->property("expanded").typeId() == QMetaType::Bool)
+                item->setProperty("expanded", true);
+        QTest::qWait(400);
+        items.clear();
+        walk(view.rootObject(), items);
+        int seen = 0;
+        for (QQuickItem *item : std::as_const(items)) {
+            if (!QByteArray(item->metaObject()->className()).startsWith("ComboBox_QMLTYPE"))
+                continue;
+            ++seen;
+            const QRectF rect = item->mapRectToScene(QRectF(0, 0, item->width(), item->height()));
+            QVERIFY2(rect.left() >= 32 && rect.right() <= 520 - 32, qPrintable(item->property("displayText").toString()));
+        }
+        QVERIFY(seen > 3);
+    }
+
     void pages_data()
     {
         QTest::addColumn<QString>("language");
@@ -241,7 +343,7 @@ private Q_SLOTS:
         // a busy computer lays a page out over several frames
         QStringList found;
         (void)QTest::qWaitFor([&] {
-            found = uneven(rightButtons(view.rootObject()));
+            found = uneven(rightButtons(view.rootObject())) + unevenEnds(view.rootObject());
             return found.isEmpty();
         }, 2000);
         const QString pictures = qEnvironmentVariable("RAYE_BUTTON_PICTURES");

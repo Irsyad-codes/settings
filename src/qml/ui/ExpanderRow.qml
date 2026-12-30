@@ -5,6 +5,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
+import "buttoncolumn.js" as Columns
 
 T.AbstractButton {
     id: row
@@ -28,6 +29,20 @@ T.AbstractButton {
     readonly property bool stacked: trailing.implicitWidth > 0
                                     && width - Theme.cardTextLeft - controlRight - trailing.implicitWidth
                                        - Theme.cardHeaderGap < 160
+
+    // the group it is in: a closed one hides its rows, but it is there
+    readonly property Item _group: {
+        for (let up = parent; up; up = up.parent)
+            if (up.expanded !== undefined)
+                return up
+        return null
+    }
+    property QtObject buttonColumn: null
+    Component.onCompleted: {
+        buttonColumn = Columns.of(row)
+        buttonColumn?.joinRow(trailing)
+    }
+    Component.onDestruction: buttonColumn?.leaveRow(trailing)
 
     Layout.fillWidth: true
     implicitWidth: 480
@@ -120,6 +135,7 @@ T.AbstractButton {
         Row {
             id: trailing
             readonly property bool beforeChevron: true
+            readonly property bool shown: row._group ? row._group.visible : row.visible
             spacing: Theme.s3
             // under the title; further left when even that line is too short for it
             x: row._place(row.stacked ? Math.max(0, Math.min(Theme.cardTextLeft, parent.width - Theme.cardPadding - width))

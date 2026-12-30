@@ -495,10 +495,13 @@ PageScaffold {
             }
         }
         ExpanderRow {
+            id: multiDisplayApps
             searchId: "multi-display-apps"
             title: i18n("When using multiple displays, show my taskbar apps on")
             enabled: taskbar.severalDisplays && taskbar.allDisplays
             ComboBox {
+                // its longest choice is wider than the smallest window
+                width: Math.min(implicitWidth, multiDisplayApps.width - Theme.cardTextLeft - multiDisplayApps.controlRight)
                 anchors.verticalCenter: parent ? parent.verticalCenter : undefined
                 readonly property var modes: ["all", "main-and-window", "window-only"]
                 model: [i18nc("@item where taskbar buttons go", "All taskbars"),

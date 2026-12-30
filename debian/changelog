@@ -1,3 +1,15 @@
+raye-settings (2.1.1~dev1) resolute; urgency=medium
+
+  * A drop-down list always opens with all its rows, never as a thin empty
+    strip.
+  * While Game Mode turns the blur off, the Settings window is solid, so the
+    window behind it no longer shines through.
+  * Switches, lists and sliders of a page end at one edge, like the buttons.
+    On the Taskbar page nothing runs out of its row in a small window.
+  * Better German texts (thanks to MNXJustin).
+
+ -- techoraye <techoraye@users.noreply.github.com>  Wed, 30 Dec 2026 11:07:30 +0000
+
 raye-settings (2.1.0) resolute; urgency=medium
 
   * Raye 4.0. The same as 2.1.0~dev23, with its final number.

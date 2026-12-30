@@ -73,7 +73,11 @@ T.AbstractButton {
                              + (wrapped ? header.implicitHeight + Theme.s3 + trailing.implicitHeight
                                         : Math.max(header.implicitHeight, trailing.implicitHeight)))
 
-    Component.onCompleted: buttonColumn = Columns.of(card)
+    Component.onCompleted: {
+        buttonColumn = Columns.of(card)
+        buttonColumn?.joinRow(trailing)
+    }
+    Component.onDestruction: buttonColumn?.leaveRow(trailing)
 
     hoverEnabled: clickable
     focusPolicy: clickable ? Qt.StrongFocus : Qt.NoFocus
@@ -233,6 +237,7 @@ T.AbstractButton {
         Row {
             id: trailing
             readonly property bool beforeChevron: card.actionGlyph !== ""
+            readonly property bool shown: card.visible
             spacing: Theme.s3
             x: card.wrapped ? card._place(header.textX, width, parent.width)
                             : card._place(parent.width - card.controlInset - width, width, parent.width)

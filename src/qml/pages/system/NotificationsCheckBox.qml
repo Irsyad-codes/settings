@@ -12,7 +12,8 @@ T.CheckBox {
     hoverEnabled: true
     focusPolicy: Qt.StrongFocus
     spacing: Theme.s3
-    implicitWidth: implicitIndicatorWidth + spacing + implicitContentWidth
+    // alone in a row, its text not drawn, it ends where a switch does
+    implicitWidth: implicitIndicatorWidth + (text !== "" && implicitContentWidth > 0 ? spacing + implicitContentWidth : 0)
     implicitHeight: Math.max(implicitIndicatorHeight, implicitContentHeight, Theme.controlHeight)
     Accessible.role: Accessible.CheckBox
     Accessible.name: text
