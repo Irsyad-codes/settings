@@ -329,7 +329,8 @@ if(BUILD_TESTING)
         target_link_libraries(test-${name} PRIVATE raye-settings-core raye-settings-qmlplugin Qt6::Test)
         # the library's objects hold plain code too: 80 programs that are
         # never shipped link without another whole-program optimisation
-        target_link_options(test-${name} PRIVATE -fno-lto)
+        # and without debug data, which made each of them 300 MB
+        target_link_options(test-${name} PRIVATE -fno-lto -Wl,--strip-debug)
         target_compile_definitions(test-${name} PRIVATE
             LAYOUT_FILE="${CMAKE_CURRENT_SOURCE_DIR}/data/layout.json"
             SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}"
