@@ -2136,6 +2136,26 @@ msgctxt "@info"
 msgid "Check your internet connection and try again."
 msgstr "Ellenőrizze az internetkapcsolatot, és próbálja újra."
 
+msgctxt "@info"
+msgid "Another program is still installing something. Try again when it is done."
+msgstr "Egy másik program még telepít valamit. Próbálja újra, amikor befejezte."
+
+msgctxt "@info"
+msgid "This driver is not ready for Raye yet. Try again in a few days."
+msgstr "Ez az illesztőprogram még nem áll készen a Raye-hez. Próbálja újra néhány nap múlva."
+
+msgctxt "@info %1 is a message of the system, in English"
+msgid "The system says: %1"
+msgstr "A rendszer üzenete: %1"
+
+msgctxt "@info"
+msgid "Restart your PC and try again."
+msgstr "Indítsa újra a számítógépet, és próbálja újra."
+
+msgctxt "@info"
+msgid "Waiting for another program to finish installing…"
+msgstr "Várakozás egy másik program telepítésének befejezésére…"
+
 msgctxt "@title:group"
 msgid "Features"
 msgstr "Funkciók"

@@ -15,6 +15,10 @@
 // everything") left a PC on whichever came last. One NVIDIA driver at a
 // time: while one is in, the others say to remove it first. A driver that
 // is installed is always shown, so it can be removed.
+//
+// Ubuntu can publish an NVIDIA driver before Raye has the kernel modules for
+// it. raye-driver-fit (of raye-base) finds the version that fits the modules
+// Raye has, and a driver without one is not offered.
 #pragma once
 
 #include <QAbstractListModel>
@@ -22,6 +26,8 @@
 #include <QPointer>
 #include <QStringList>
 #include <QtQml/qqmlregistration.h>
+
+#include <functional>
 
 class QProcess;
 namespace PackageKit
@@ -61,6 +67,8 @@ class DriverUpdates : public QAbstractListModel
     Q_PROPERTY(QString busyPackage READ busyPackage NOTIFY busyChanged)
     Q_PROPERTY(bool busyRemoving READ busyRemoving NOTIFY busyChanged)
     Q_PROPERTY(int busyPercent READ busyPercent NOTIFY busyChanged)
+    // another program installs something: this waits until it is done
+    Q_PROPERTY(bool busyWaiting READ busyWaiting NOTIFY busyChanged)
 
 public:
     enum Roles {
@@ -85,6 +93,7 @@ public:
     QString busyPackage() const { return m_busyPackage; }
     bool busyRemoving() const { return m_busyRemoving; }
     int busyPercent() const { return m_busyPercent; }
+    bool busyWaiting() const { return m_busyWaiting; }
 
     Q_INVOKABLE void refresh();
     Q_INVOKABLE bool install(const QString &package);
@@ -108,19 +117,37 @@ public:
                                       const QString &kernel = QString(), const QStringList &available = {},
                                       const QStringList &nvidiaGpus = {});
     static QStringList parseNvidiaLspci(const QString &output);
+    // `raye-driver-fit packages`: "name;version;arch" lines -> PackageKit ids
+    static QStringList parsePlan(const QString &output);
+    // "linux-modules-nvidia-580-open-raye" -> "nvidia-driver-580-open", "" for others
+    static QString driverOf(const QString &rayeModules);
+    // why a PackageKit transaction failed, from its error code:
+    // "offline", "busy", "cancelled" or "other"
+    static QString reasonOf(int errorCode);
 
 Q_SIGNALS:
     void countChanged();
     void checkingChanged();
     void busyChanged();
-    void finished(const QString &package, bool removed, bool ok, const QString &message);
+    // reason: "" when it went well, else one of reasonOf()'s or "notready";
+    // message: what the system said, in English, may be empty
+    void finished(const QString &package, bool removed, bool ok, const QString &reason, const QString &message);
 
 private:
     void listed(const QString &devices, const QString &modules);
     void readInstalled();
+    // takes the modules out of `available` that no driver in the lists fits,
+    // one after the other, then shows the result
+    void checkFit(const QStringList &installed, const QStringList &available, QStringList left);
     void show(const QStringList &installed, const QStringList &available = {});
     void run(const DriverEntry &entry, bool installing);
-    void done(bool ok, const QString &message);
+    void refreshLists(const DriverEntry &entry);
+    void plan(const DriverEntry &entry);
+    void resolve(const DriverEntry &entry, bool installing);
+    void change(const QStringList &ids, bool installing);
+    // true: the other install gets some more time and `again` runs after it
+    bool waitFor(const QString &reason, const std::function<void()> &again);
+    void done(bool ok, const QString &reason = QString(), const QString &message = QString());
     const DriverEntry *find(const QString &package) const;
 
     QList<DriverEntry> m_all;      // everything ubuntu-drivers lists
@@ -129,6 +156,8 @@ private:
     QString m_busyPackage;
     bool m_busyRemoving = false;
     int m_busyPercent = 0;
+    bool m_busyWaiting = false;
+    int m_waits = 0;
     QPointer<QProcess> m_process;
     QPointer<PackageKit::Transaction> m_transaction;
 };

@@ -4,6 +4,8 @@
 // that is tried on a real system, not here.
 #include "drivers.h"
 
+#include <PackageKit/Transaction>
+
 #include <QTest>
 
 namespace {
@@ -154,6 +156,47 @@ private Q_SLOTS:
                                                         {QStringLiteral("linux-modules-nvidia-595-open-raye")}).at(0);
         QCOMPARE(DriverUpdates::stateOf(raye), QStringLiteral("installable"));
         QVERIFY(DriverUpdates::packagesOf(raye).contains(QStringLiteral("linux-modules-nvidia-595-open-raye")));
+    }
+
+    void rayesModulesNameTheirDriver()
+    {
+        QCOMPARE(DriverUpdates::driverOf(QStringLiteral("linux-modules-nvidia-595-open-raye")), QStringLiteral("nvidia-driver-595-open"));
+        QCOMPARE(DriverUpdates::driverOf(QStringLiteral("linux-modules-nvidia-580-raye")), QStringLiteral("nvidia-driver-580"));
+        // one kernel's modules, Ubuntu's, and nothing at all
+        for (const char *other : {"linux-modules-nvidia-595-open-7.3.8-r1-raye", "linux-modules-nvidia-580-generic", ""})
+            QVERIFY2(DriverUpdates::driverOf(QString::fromLatin1(other)).isEmpty(), other);
+    }
+
+    void theModulesComeRightAfterTheDriver()
+    {
+        // raye-driver-fit reads them in this order
+        DriverEntry e;
+        e.package = QStringLiteral("nvidia-driver-595-open");
+        e.modules = QStringLiteral("linux-modules-nvidia-595-open-raye");
+        QCOMPARE(DriverUpdates::packagesOf(e).mid(0, 2), (QStringList{e.package, e.modules}));
+    }
+
+    void thePlanBecomesPackageIds()
+    {
+        QCOMPARE(DriverUpdates::parsePlan(QStringLiteral("nvidia-driver-595-open;595.112.07-0ubuntu0.26.04.1;amd64\n"
+                                                         "libnvidia-egl-wayland1;1:1.1.21-1;amd64\n")),
+                 (QStringList{QStringLiteral("nvidia-driver-595-open;595.112.07-0ubuntu0.26.04.1;amd64;"),
+                              QStringLiteral("libnvidia-egl-wayland1;1:1.1.21-1;amd64;")}));
+        QVERIFY(DriverUpdates::parsePlan(QString()).isEmpty());
+        // never half of a list
+        QVERIFY(DriverUpdates::parsePlan(QStringLiteral("a-package;1;amd64\nE: broken\n")).isEmpty());
+    }
+
+    void theReasonOfAFailure()
+    {
+        using T = PackageKit::Transaction;
+        QCOMPARE(DriverUpdates::reasonOf(T::ErrorNoNetwork), QStringLiteral("offline"));
+        QCOMPARE(DriverUpdates::reasonOf(T::ErrorPackageDownloadFailed), QStringLiteral("offline"));
+        QCOMPARE(DriverUpdates::reasonOf(T::ErrorCannotGetLock), QStringLiteral("busy"));
+        QCOMPARE(DriverUpdates::reasonOf(T::ErrorNotAuthorized), QStringLiteral("cancelled"));
+        // the one people were told was their internet connection
+        QCOMPARE(DriverUpdates::reasonOf(T::ErrorDepResolutionFailed), QStringLiteral("other"));
+        QCOMPARE(DriverUpdates::reasonOf(-1), QStringLiteral("other"));
     }
 
     void withoutARecommendationTheNewestBranch()

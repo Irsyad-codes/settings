@@ -2132,6 +2132,26 @@ msgctxt "@info"
 msgid "Check your internet connection and try again."
 msgstr "Verifique sua conexão com a internet e tente novamente."
 
+msgctxt "@info"
+msgid "Another program is still installing something. Try again when it is done."
+msgstr "Outro programa ainda está instalando algo. Tente novamente quando ele terminar."
+
+msgctxt "@info"
+msgid "This driver is not ready for Raye yet. Try again in a few days."
+msgstr "Este driver ainda não está pronto para o Raye. Tente novamente daqui a alguns dias."
+
+msgctxt "@info %1 is a message of the system, in English"
+msgid "The system says: %1"
+msgstr "O sistema informa: %1"
+
+msgctxt "@info"
+msgid "Restart your PC and try again."
+msgstr "Reinicie o PC e tente novamente."
+
+msgctxt "@info"
+msgid "Waiting for another program to finish installing…"
+msgstr "Aguardando outro programa terminar a instalação…"
+
 msgctxt "@title:group"
 msgid "Features"
 msgstr "Recursos"

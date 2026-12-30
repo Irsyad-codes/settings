@@ -16,13 +16,18 @@ PageScaffold {
 
     readonly property var system_: typeof system !== "undefined" ? system : null
     property string result: ""          // "installed", "removed", "failed"
+    property string reason: ""          // of a failure: "offline", "busy", "notready", "other"
+    property string details: ""         // what the system said about it
     property string resultPackage: ""
 
     DriverUpdates {
         id: drivers
-        onFinished: (pkg, removed, ok) => {
+        onFinished: (pkg, removed, ok, reason, message) => {
             page.resultPackage = pkg
-            page.result = !ok ? "failed" : removed ? "removed" : "installed"
+            page.reason = reason
+            page.details = message
+            // the person closed the password question: nothing to report
+            page.result = ok ? (removed ? "removed" : "installed") : reason === "cancelled" ? "" : "failed"
         }
     }
 
@@ -43,8 +48,12 @@ PageScaffold {
         title: page.result === "failed" ? i18nc("@info", "That didn't work")
              : page.result === "removed" ? i18nc("@info %1 is a driver", "%1 was removed", page.resultPackage)
              : i18nc("@info %1 is a driver", "%1 was installed", page.resultPackage)
-        message: page.result === "failed" ? i18nc("@info", "Check your internet connection and try again.")
-                                          : i18nc("@info", "Restart your PC to start using it.")
+        message: page.result !== "failed" ? i18nc("@info", "Restart your PC to start using it.")
+               : page.reason === "offline" ? i18nc("@info", "Check your internet connection and try again.")
+               : page.reason === "busy" ? i18nc("@info", "Another program is still installing something. Try again when it is done.")
+               : page.reason === "notready" ? i18nc("@info", "This driver is not ready for Raye yet. Try again in a few days.")
+               : page.details !== "" ? i18nc("@info %1 is a message of the system, in English", "The system says: %1", page.details)
+               : i18nc("@info", "Restart your PC and try again.")
         onClosed: page.result = ""
     }
 
@@ -77,7 +86,9 @@ PageScaffold {
                     const parts = [model.package]
                     if (model.recommended)
                         parts.push(i18nc("@info driver", "Recommended"))
-                    if (busy)
+                    if (busy && drivers.busyWaiting)
+                        parts.push(i18nc("@info", "Waiting for another program to finish installing…"))
+                    else if (busy)
                         parts.push(drivers.busyRemoving ? i18nc("@info", "Removing…") : i18nc("@info", "Installing…"))
                     else if (model.state === "installed")
                         parts.push(i18nc("@info driver", "Installed"))

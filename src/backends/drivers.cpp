@@ -5,11 +5,13 @@
 #include <QRegularExpression>
 #include <QStandardPaths>
 #include <QSysInfo>
+#include <QTimer>
 
 #include <PackageKit/Daemon>
 #include <PackageKit/Transaction>
 
 #include <algorithm>
+#include <chrono>
 #include <memory>
 
 namespace {
@@ -33,6 +35,16 @@ QString nvidiaBranch(const QString &package)
     const QRegularExpressionMatch m = branch.match(package);
     return m.hasMatch() ? m.captured(1) : QString();
 }
+
+// of raye-base; ends with kNothingFits when no driver in the lists has the
+// version of Raye's modules
+const QString kDriverFit = QStringLiteral("/usr/libexec/raye-driver-fit");
+constexpr int kNothingFits = 3;
+
+// how often and how long another install is waited for: ten minutes, as
+// raye-drivers does
+constexpr int kMostWaits = 120;
+constexpr std::chrono::seconds kWait{5};
 
 QProcess *start(QObject *parent, const QString &program, const QStringList &arguments)
 {
@@ -163,6 +175,47 @@ QStringList DriverUpdates::packagesOf(const DriverEntry &entry)
     if (isNvidia(entry.package))
         packages << QStringLiteral("nvidia-settings") << QStringLiteral("nvidia-prime");
     return packages;
+}
+
+QStringList DriverUpdates::parsePlan(const QString &output)
+{
+    QStringList ids;
+    static const QRegularExpression package(QStringLiteral("^[a-z0-9][a-z0-9.+-]*;[A-Za-z0-9.+:~-]+;[a-z0-9]+$"));
+    const QStringList lines = output.split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+    for (const QString &line : lines) {
+        // one line that is not a package and the list is not what was asked for
+        if (!package.match(line).hasMatch())
+            return {};
+        ids << line + QLatin1Char(';');
+    }
+    return ids;
+}
+
+QString DriverUpdates::driverOf(const QString &rayeModules)
+{
+    static const QRegularExpression raye(QStringLiteral("^linux-modules-nvidia-(\\d+(?:-open)?)-raye$"));
+    const QRegularExpressionMatch m = raye.match(rayeModules);
+    return m.hasMatch() ? QStringLiteral("nvidia-driver-") + m.captured(1) : QString();
+}
+
+QString DriverUpdates::reasonOf(int errorCode)
+{
+    using T = PackageKit::Transaction;
+    switch (errorCode) {
+    case T::ErrorNoNetwork:
+    case T::ErrorPackageDownloadFailed:
+    case T::ErrorNoMoreMirrorsToTry:
+    case T::ErrorCannotFetchSources:
+        return QStringLiteral("offline");
+    case T::ErrorCannotGetLock:
+    case T::ErrorLockRequired:
+        return QStringLiteral("busy");
+    case T::ErrorNotAuthorized:
+    case T::ErrorTransactionCancelled:
+        return QStringLiteral("cancelled");
+    default:
+        return QStringLiteral("other");
+    }
 }
 
 QStringList DriverUpdates::parseNvidiaLspci(const QString &output)
@@ -351,10 +404,44 @@ void DriverUpdates::readInstalled()
         connect(names, &QProcess::finished, this, [this, names, installed] {
             const QStringList available = QString::fromUtf8(names->readAllStandardOutput()).split(QLatin1Char('\n'), Qt::SkipEmptyParts);
             names->deleteLater();
-            show(installed, available);
-            m_checking = false;
-            Q_EMIT checkingChanged();
+            // only the drivers this PC can have are asked about
+            QStringList asked;
+            for (const QString &modules : available) {
+                const bool listed = std::any_of(m_all.cbegin(), m_all.cend(), [driver = driverOf(modules)](const DriverEntry &e) {
+                    return !driver.isEmpty() && e.package == driver;
+                });
+                if (listed)
+                    asked << modules;
+            }
+            checkFit(installed, available, asked);
         });
+    });
+}
+
+void DriverUpdates::checkFit(const QStringList &installed, const QStringList &available, QStringList left)
+{
+    if (left.isEmpty()) {
+        show(installed, available);
+        m_checking = false;
+        Q_EMIT checkingChanged();
+        return;
+    }
+    const QString modules = left.takeFirst();
+    QProcess *fit = start(this, kDriverFit, {QStringLiteral("pin"), driverOf(modules), modules});
+    m_process = fit;
+    connect(fit, &QProcess::errorOccurred, this, [this, fit, installed, available](QProcess::ProcessError error) {
+        // an older raye-base: shown as before
+        if (error == QProcess::FailedToStart) {
+            fit->deleteLater();
+            checkFit(installed, available, {});
+        }
+    });
+    connect(fit, &QProcess::finished, this, [this, fit, modules, installed, available, left](int exitCode, QProcess::ExitStatus status) {
+        fit->deleteLater();
+        QStringList fitting = available;
+        if (status == QProcess::NormalExit && exitCode == kNothingFits)
+            fitting.removeAll(modules);
+        checkFit(installed, fitting, left);
     });
 }
 
@@ -407,51 +494,142 @@ void DriverUpdates::run(const DriverEntry &entry, bool installing)
     m_busyPackage = entry.package;
     m_busyRemoving = !installing;
     m_busyPercent = 0;
+    m_busyWaiting = false;
+    m_waits = 0;
     Q_EMIT busyChanged();
+    // `entry` belongs to the list, which can change while this runs
+    if (installing)
+        refreshLists(DriverEntry(entry));
+    else
+        resolve(DriverEntry(entry), false);
+}
 
-    // names to package ids first, then the change itself
-    auto ids = std::make_shared<QStringList>();
-    const auto filter = installing ? PackageKit::Transaction::FilterNotInstalled : PackageKit::Transaction::FilterInstalled;
-    PackageKit::Transaction *resolve = PackageKit::Daemon::resolve(packagesOf(entry), filter | PackageKit::Transaction::FilterArch);
-    m_transaction = resolve;
-    connect(resolve, &PackageKit::Transaction::package, this, [ids](PackageKit::Transaction::Info, const QString &id, const QString &) {
-        *ids << id;
-    });
-    connect(resolve, &PackageKit::Transaction::finished, this, [this, ids, installing](PackageKit::Transaction::Exit exit) {
-        if (exit != PackageKit::Transaction::ExitSuccess || ids->isEmpty()) {
-            done(false, QString());
-            return;
-        }
-        PackageKit::Transaction *t = installing ? PackageKit::Daemon::installPackages(*ids)
-                                                // what only the driver needed goes with it
-                                                : PackageKit::Daemon::removePackages(*ids, false, true);
-        m_transaction = t;
-        auto error = std::make_shared<QString>();
-        connect(t, &PackageKit::Transaction::percentageChanged, this, [this, t] {
-            const uint p = t->percentage();
-            // 101 means "not known"
-            if (p <= 100 && int(p) != m_busyPercent) {
-                m_busyPercent = int(p);
-                Q_EMIT busyChanged();
-            }
-        });
-        connect(t, &PackageKit::Transaction::errorCode, this, [error](PackageKit::Transaction::Error, const QString &details) {
-            *error = details;
-        });
-        connect(t, &PackageKit::Transaction::finished, this, [this, error](PackageKit::Transaction::Exit exit) {
-            done(exit == PackageKit::Transaction::ExitSuccess, *error);
-        });
+bool DriverUpdates::waitFor(const QString &reason, const std::function<void()> &again)
+{
+    if (reason != QLatin1String("busy") || m_waits >= kMostWaits)
+        return false;
+    ++m_waits;
+    if (!m_busyWaiting) {
+        m_busyWaiting = true;
+        Q_EMIT busyChanged();
+    }
+    QTimer::singleShot(kWait, this, again);
+    return true;
+}
+
+// The lists on the PC can be days old, and name versions that are gone. A
+// source that does not answer is no reason to stop: the install itself says
+// what is missing.
+void DriverUpdates::refreshLists(const DriverEntry &entry)
+{
+    PackageKit::Transaction *t = PackageKit::Daemon::refreshCache(false);
+    m_transaction = t;
+    auto code = std::make_shared<int>(-1);
+    connect(t, &PackageKit::Transaction::errorCode, this,
+            [code](PackageKit::Transaction::Error error, const QString &) { *code = error; });
+    connect(t, &PackageKit::Transaction::finished, this, [this, entry, code] {
+        if (!waitFor(reasonOf(*code), [this, entry] { refreshLists(entry); }))
+            plan(entry);
     });
 }
 
-void DriverUpdates::done(bool ok, const QString &message)
+// the driver in the version that fits Raye's modules, with all it needs
+void DriverUpdates::plan(const DriverEntry &entry)
+{
+    if (driverOf(entry.modules).isEmpty()) {
+        resolve(entry, true);
+        return;
+    }
+    // the driver, its modules, then the rest: the order packagesOf() has
+    QProcess *fit = start(this, kDriverFit, QStringList{QStringLiteral("packages")} + packagesOf(entry));
+    m_process = fit;
+    connect(fit, &QProcess::errorOccurred, this, [this, fit, entry](QProcess::ProcessError error) {
+        // an older raye-base
+        if (error == QProcess::FailedToStart) {
+            fit->deleteLater();
+            resolve(entry, true);
+        }
+    });
+    connect(fit, &QProcess::finished, this, [this, fit](int exitCode, QProcess::ExitStatus status) {
+        const QStringList ids = parsePlan(QString::fromUtf8(fit->readAllStandardOutput()));
+        const QString said = QString::fromUtf8(fit->readAllStandardError()).trimmed();
+        fit->deleteLater();
+        if (status == QProcess::NormalExit && exitCode == kNothingFits)
+            done(false, QStringLiteral("notready"), said);
+        else if (status != QProcess::NormalExit || exitCode != 0 || ids.isEmpty())
+            done(false, QStringLiteral("other"), said.section(QLatin1Char('\n'), -1));
+        else
+            change(ids, true);
+    });
+}
+
+// names to package ids first, then the change itself
+void DriverUpdates::resolve(const DriverEntry &entry, bool installing)
+{
+    auto ids = std::make_shared<QStringList>();
+    auto code = std::make_shared<int>(-1);
+    auto said = std::make_shared<QString>();
+    const auto filter = installing ? PackageKit::Transaction::FilterNotInstalled : PackageKit::Transaction::FilterInstalled;
+    PackageKit::Transaction *t = PackageKit::Daemon::resolve(packagesOf(entry), filter | PackageKit::Transaction::FilterArch);
+    m_transaction = t;
+    connect(t, &PackageKit::Transaction::package, this, [ids](PackageKit::Transaction::Info, const QString &id, const QString &) {
+        *ids << id;
+    });
+    connect(t, &PackageKit::Transaction::errorCode, this, [code, said](PackageKit::Transaction::Error error, const QString &details) {
+        *code = error;
+        *said = details;
+    });
+    connect(t, &PackageKit::Transaction::finished, this, [this, ids, code, said, entry, installing](PackageKit::Transaction::Exit exit) {
+        if (exit == PackageKit::Transaction::ExitSuccess && !ids->isEmpty())
+            change(*ids, installing);
+        else if (!waitFor(reasonOf(*code), [this, entry, installing] { resolve(entry, installing); }))
+            done(false, reasonOf(*code), *said);
+    });
+}
+
+void DriverUpdates::change(const QStringList &ids, bool installing)
+{
+    PackageKit::Transaction *t = installing ? PackageKit::Daemon::installPackages(ids)
+                                            // what only the driver needed goes with it
+                                            : PackageKit::Daemon::removePackages(ids, false, true);
+    m_transaction = t;
+    auto code = std::make_shared<int>(-1);
+    auto said = std::make_shared<QString>();
+    connect(t, &PackageKit::Transaction::percentageChanged, this, [this, t] {
+        const uint p = t->percentage();
+        // 101 means "not known"
+        if (p <= 100 && int(p) != m_busyPercent) {
+            m_busyPercent = int(p);
+            m_busyWaiting = false;
+            Q_EMIT busyChanged();
+        }
+    });
+    connect(t, &PackageKit::Transaction::errorCode, this, [code, said](PackageKit::Transaction::Error error, const QString &details) {
+        *code = error;
+        *said = details;
+    });
+    connect(t, &PackageKit::Transaction::finished, this, [this, ids, installing, code, said](PackageKit::Transaction::Exit exit) {
+        if (exit == PackageKit::Transaction::ExitSuccess) {
+            done(true);
+            return;
+        }
+        const QString reason = exit == PackageKit::Transaction::ExitCancelled ? QStringLiteral("cancelled") : reasonOf(*code);
+        if (!waitFor(reason, [this, ids, installing] { change(ids, installing); }))
+            done(false, reason, *said);
+    });
+}
+
+void DriverUpdates::done(bool ok, const QString &reason, const QString &message)
 {
     const QString package = m_busyPackage;
     const bool removed = m_busyRemoving;
+    if (!ok)
+        qWarning("Driver %s: %s: %s", qPrintable(package), qPrintable(reason), qPrintable(message));
     m_busyPackage.clear();
     m_busyRemoving = false;
+    m_busyWaiting = false;
     m_busyPercent = 0;
     Q_EMIT busyChanged();
-    Q_EMIT finished(package, removed, ok, message);
+    Q_EMIT finished(package, removed, ok, ok ? QString() : reason, message);
     refresh();
 }
