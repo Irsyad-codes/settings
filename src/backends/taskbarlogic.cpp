@@ -254,12 +254,42 @@ QStringList requiredTrayItems()
     return {QStringLiteral("org.kde.plasma.notifications")};
 }
 
+namespace
+{
+// What Raye's own parts show in place of the tray. raye-taskbar-sync (its
+// QUICK_SETTINGS_REPLACES, useRayeDevices and useRayeKeyboard) puts these
+// back after every change: a switch here would jump back at once.
+QStringList trayItemsOfRaye(const Panel &panel)
+{
+    QStringList ids;
+    if (first(panel, QStringLiteral("org.raye.quicksettings"))) {
+        ids << QStringLiteral("org.kde.plasma.networkmanagement") << QStringLiteral("org.kde.plasma.volume")
+            << QStringLiteral("org.kde.plasma.battery") << QStringLiteral("org.kde.plasma.bluetooth")
+            << QStringLiteral("org.kde.plasma.brightness") << QStringLiteral("org.kde.plasma.mediacontroller");
+    }
+    const Widget *t = first(panel, tray);
+    if (!t)
+        return ids;
+    const QStringList there = toList(t->general.value(QStringLiteral("knownItems"))) + toList(t->general.value(QStringLiteral("extraItems")));
+    const std::pair<QString, QString> pairs[] = {
+        {QStringLiteral("org.raye.devices"), QStringLiteral("org.kde.plasma.devicenotifier")},
+        {QStringLiteral("org.raye.touchkeyboard"), QStringLiteral("org.kde.plasma.manage-inputmethod")},
+    };
+    for (const auto &[own, stock] : pairs) {
+        if (there.contains(own))
+            ids << own << stock;
+    }
+    return ids;
+}
+}
+
 QList<TrayItem> systemIcons(const Panel &panel)
 {
     QList<TrayItem> items;
     const Widget *t = first(panel, tray);
     if (!t)
         return items;
+    const QStringList replaced = trayItemsOfRaye(panel);
     const QStringList extra = toList(t->general.value(QStringLiteral("extraItems")));
     QStringList ids = toList(t->general.value(QStringLiteral("knownItems")));
     for (const QString &id : extra) {
@@ -267,7 +297,7 @@ QList<TrayItem> systemIcons(const Panel &panel)
             ids.append(id);
     }
     for (const QString &id : std::as_const(ids)) {
-        if (!requiredTrayItems().contains(id))
+        if (!requiredTrayItems().contains(id) && !replaced.contains(id))
             items.append({id, extra.contains(id)});
     }
     return items;
@@ -488,7 +518,8 @@ QJsonArray combineOps(const State &state, const QString &mode)
 
 QJsonArray systemIconOps(const State &state, const QString &id, bool on)
 {
-    if (requiredTrayItems().contains(id))
+    const Panel *main = mainPanel(state);
+    if (requiredTrayItems().contains(id) || (main && trayItemsOfRaye(*main).contains(id)))
         return {};
     return trayListOps(state, [&](QStringList &extra, QStringList &, QStringList &) {
         if (on == extra.contains(id))

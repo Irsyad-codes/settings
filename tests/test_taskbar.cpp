@@ -254,6 +254,44 @@ private Q_SLOTS:
         QCOMPARE(ids, (QStringList{QStringLiteral("discord-"), QStringLiteral("chrome_status_icon_1-")}));
     }
 
+    // Raye's own parts stand in for these items of the tray: raye-taskbar-sync
+    // takes them out again after every change, so a switch would jump back
+    void trayItemsRayeReplaces()
+    {
+        State state = parseState(desktop);
+        Panel &main = state.panels[0];
+        const QStringList items{QStringLiteral("org.kde.plasma.volume"), QStringLiteral("org.kde.plasma.battery"),
+                                QStringLiteral("org.kde.plasma.networkmanagement"), QStringLiteral("org.kde.plasma.devicenotifier"),
+                                QStringLiteral("org.raye.devices"), QStringLiteral("org.kde.plasma.manage-inputmethod"),
+                                QStringLiteral("org.raye.touchkeyboard"), QStringLiteral("org.kde.plasma.clipboard"),
+                                QStringLiteral("org.kde.plasma.weather")};
+        for (Widget &w : main.widgets) {
+            if (w.plugin == TaskbarLogic::tray) {
+                w.general.insert(QStringLiteral("knownItems"), items.join(QLatin1Char(',')));
+                w.general.insert(QStringLiteral("extraItems"), QStringLiteral("org.kde.plasma.clipboard,org.raye.devices"));
+            }
+        }
+        const auto ids = [&state] {
+            QStringList out;
+            for (const TrayItem &i : TaskbarLogic::systemIcons(state.panels.at(0)))
+                out << i.id;
+            return out;
+        };
+        // no Quick Settings on the bar: its items stay the tray's
+        QCOMPARE(ids(), (QStringList{items.at(0), items.at(1), items.at(2), items.at(7), items.at(8)}));
+        QVERIFY(!systemIconOps(state, items.at(2), true).isEmpty());
+
+        Widget pill;
+        pill.id = 990;
+        pill.plugin = QStringLiteral("org.raye.quicksettings");
+        main.widgets.append(pill);
+        QCOMPARE(ids(), (QStringList{items.at(7), items.at(8)}));
+        for (int i = 0; i < 7; ++i)
+            QVERIFY2(systemIconOps(state, items.at(i), !items.at(i).endsWith(QLatin1String("raye.devices"))).isEmpty(),
+                     qPrintable(items.at(i)));
+        QVERIFY(!systemIconOps(state, items.at(8), true).isEmpty());
+    }
+
     // a setting already as asked changes nothing
     void nothingToDo()
     {
