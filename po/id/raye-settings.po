@@ -1555,400 +1555,400 @@ msgstr "Mulai ulang sekarang"
 
 msgctxt "@action:button"
 msgid "Not now"
-msgstr "Pas maintenant"
+msgstr "Jangan sekarang"
 
 msgctxt "@title:window"
 msgid "Couldn't restart"
-msgstr "Impossible de redémarrer"
+msgstr "Tidak bisa memulai ulang"
 
 msgctxt "@action:button"
 msgid "Close"
-msgstr "Fermer"
+msgstr "Tutup"
 
 msgctxt "@action:button go to the previous page"
 msgid "Back"
-msgstr "Précédent"
+msgstr "Kembali"
 
 msgid "These settings opened in their own window"
-msgstr "Ces paramètres se sont ouverts dans leur propre fenêtre"
+msgstr "Pengaturan ini dibuka di jendela mereka masing-masing"
 
 msgid "Look for the window on the taskbar."
-msgstr "Cherchez la fenêtre dans la barre des tâches."
+msgstr "Cari jendela tersebut di taskbar."
 
 msgctxt "@action:button"
 msgid "Open again"
-msgstr "Ouvrir à nouveau"
+msgstr "Buka lagi"
 
 msgid "This page can't be shown"
-msgstr "Impossible d'afficher cette page"
+msgstr "Halaman ini tidak bisa ditampilkan"
 
 msgid "You have changes that are not applied yet."
-msgstr "Certaines modifications ne sont pas encore appliquées."
+msgstr "Anda memiliki perubahan yang belum teraplikasikan."
 
 msgctxt "@action:button undo the changes"
 msgid "Cancel"
-msgstr "Annuler"
+msgstr "Batalkan"
 
 msgctxt "@action:button"
 msgid "Apply"
-msgstr "Appliquer"
+msgstr "Terapkan"
 
 msgctxt "@title the list of categories"
 msgid "Navigation"
-msgstr "Navigation"
+msgstr "Navigasi"
 
 msgid "Find a setting"
-msgstr "Rechercher un paramètre"
+msgstr "Cari pengaturan"
 
 msgctxt "@title the list of categories"
 msgid "Categories"
-msgstr "Catégories"
+msgstr "Kategori"
 
 msgctxt "@title"
 msgid "Raye account"
-msgstr "Compte Raye"
+msgstr "Akun Raye"
 
 msgid "Not needed to use Raye. Your account is on this PC only."
-msgstr "Inutile pour utiliser Raye. Votre compte se trouve uniquement sur ce PC."
+msgstr "Tidak perlu memakai Raye. Akun Anda hanya berada di komputer ini."
 
 msgctxt "@action:button opens Accounts > Email & accounts"
 msgid "Add your online accounts"
-msgstr "Ajouter vos comptes en ligne"
+msgstr "Tambahkan akun online"
 
 msgctxt "@title"
 msgid "Restart to finish updating"
-msgstr "Redémarrer pour terminer"
+msgstr "Mulai ulang untuk menyelesaikan pembaruan"
 
 msgctxt "@title"
 msgid "Checking for updates…"
-msgstr "Recherche de mises à jour…"
+msgstr "Memeriksa pembaruan…"
 
 msgctxt "@title"
 msgid "Downloading updates…"
-msgstr "Téléchargement des mises à jour…"
+msgstr "Mengunduh pembaruan…"
 
 msgctxt "@title"
 msgid "Updates are paused"
-msgstr "Les mises à jour sont suspendues"
+msgstr "Pembaruan dijeda"
 
 msgctxt "@title"
 msgid "Updates need attention"
-msgstr "Les mises à jour demandent votre attention"
+msgstr "Pembaruan memerlukan perhatian
 
 msgctxt "@title"
 msgid "One update ready"
 msgid_plural "%1 updates ready"
-msgstr[0] "Une mise à jour prête"
-msgstr[1] "%1 mises à jour prêtes"
+msgstr[0] "Satu pembaruan siap"
+msgstr[1] "%1 pembaruan siap"
 
 msgctxt "@title"
 msgid "Raye Update"
-msgstr "Raye Update"
+msgstr "Pembaruan Raye"
 
 msgctxt "@title"
 msgid "You're up to date"
-msgstr "Vous êtes à jour"
+msgstr "Komputer Anda sudah terbarukan"
 
 msgid "Not checked for updates yet"
-msgstr "Aucune recherche de mises à jour pour l'instant"
+msgstr "Belum diperiksa untuk pembaruan"
 
 msgctxt "@info %1 is a time"
 msgid "Last checked: today, %1"
-msgstr "Dernière vérification : aujourd'hui, %1"
+msgstr "Terakhir diperiksa: hari ini, %1"
 
 msgctxt "@info %1 is a time"
 msgid "Last checked: yesterday, %1"
-msgstr "Dernière vérification : hier, %1"
+msgstr "Terakhir diperiksa: kemarin, %1"
 
 msgctxt "@info %1 is a date"
 msgid "Last checked: %1"
-msgstr "Dernière vérification : %1"
+msgstr "Terakhir diperiksa: %1"
 
 msgctxt "@action:button opens Accounts > Your info"
 msgid "Manage your account"
-msgstr "Gérer votre compte"
+msgstr "Kelola akun Anda"
 
 msgctxt "@title settings category"
 msgid "Accessibility"
-msgstr "Accessibilité"
+msgstr "Aksesibilitas"
 
 msgctxt "@title settings page"
 msgid "Audio"
 msgstr "Audio"
 
 msgid "Flash my screen during audio notifications"
-msgstr "Faire clignoter l'écran pendant les notifications sonores"
+msgstr "Kedipkan layar saya ketika ada notifikasi audio"
 
 msgid "The screen flashes when an alert sound plays, so you see it too"
-msgstr "L'écran clignote quand un son d'alerte est émis, pour que vous le voyiez aussi"
+msgstr "Layar akan berkedip ketika suara peringatan berbunyi, jadi Anda juga melihatnya"
 
 msgid "Mono audio"
 msgstr "Audio mono"
 
 msgid "Not available on Raye yet. Many headphones and apps have a mono setting of their own."
-msgstr "Pas encore disponible sur Raye. Beaucoup de casques et d'applications ont leur propre réglage mono."
+msgstr "Belum tersedia di Raye. Banyak headphone dan aplikasi punya pengaturan mono mereka sendiri."
 
 msgid "Related settings"
-msgstr "Paramètres associés"
+msgstr "Pengaturan terkait"
 
 msgid "Sound"
-msgstr "Son"
+msgstr "Suara"
 
 msgid "Volume, output and input devices"
-msgstr "Volume, périphériques de sortie et d'entrée"
+msgstr "Volume, perangkat output dan input"
 
 msgctxt "@title settings page"
 msgid "Color filters"
-msgstr "Filtres de couleur"
+msgstr "Filter warna"
 
 msgid "Colors to compare: red, orange, yellow, green, cyan, blue, violet and magenta"
-msgstr "Couleurs à comparer : rouge, orange, jaune, vert, cyan, bleu, violet et magenta"
+msgstr "Warna untuk dibandingkan: merah, oranye, kuning, hijau, sian, biru, ungu, dan magenta"
 
 msgid "Color filters"
-msgstr "Filtres de couleur"
+msgstr "Filter warna"
 
 msgid "Change the colors of the whole screen to make them easier to tell apart"
-msgstr "Modifier les couleurs de tout l'écran pour mieux les distinguer"
+msgstr "Mengganti warna seluruh layar membuatnya lebih mudah untuk dibedakan"
 
 msgid "Filter"
-msgstr "Filtre"
+msgstr "Filter"
 
 msgid "Red-green (red weak, protanopia)"
-msgstr "Rouge-vert (faible en rouge, protanopie)"
+msgstr "Merah-hijau (merah lemah, protanopia)"
 
 msgid "Reds look dark and are hard to tell from greens"
-msgstr "Les rouges paraissent sombres et se confondent avec les verts"
+msgstr "Merah terlihat gelap dan sulit dibedakan merah hijau"
 
 msgid "Red-green (green weak, deuteranopia)"
-msgstr "Rouge-vert (faible en vert, deutéranopie)"
+msgstr "Merah-hijau (hijau lemah, deuteranopia)"
 
 msgid "Greens are hard to tell from reds"
-msgstr "Les verts se confondent avec les rouges"
+msgstr "Hijau sulit dibedakan dari merah"
 
 msgid "Blue-yellow (tritanopia)"
-msgstr "Bleu-jaune (tritanopie)"
+msgstr "Biru-kuning (tritanopia)"
 
 msgid "Blues are hard to tell from greens, and yellows from pinks"
-msgstr "Les bleus se confondent avec les verts, et les jaunes avec les roses"
+msgstr "Biru sulit dibedakan dari hijau, dan kuning dari pink"
 
 msgid "Grayscale"
-msgstr "Nuances de gris"
+msgstr "Monokromatik"
 
 msgid "Everything in shades of gray"
-msgstr "Tout en nuances de gris"
+msgstr "Semuanya berada di skala abu-abu"
 
 msgid "Intensity"
-msgstr "Intensité"
+msgstr "Intensitas"
 
 msgid "How strongly the filter changes the colors"
-msgstr "À quel point le filtre modifie les couleurs"
+msgstr "Seberapa kuat filter merubah warna"
 
 msgctxt "@label percent"
 msgid "%1%"
-msgstr "%1 %"
+msgstr "%1%"
 
 msgctxt "@title settings page"
 msgid "Keyboard"
-msgstr "Clavier"
+msgstr "Keyboard"
 
 msgid "Sticky keys"
-msgstr "Touches rémanentes"
+msgstr "Tombol lengket"
 
 msgid "Press one key at a time for keyboard shortcuts"
-msgstr "Appuyer sur une touche à la fois pour les raccourcis clavier"
+msgstr "Tekan tombol satu per satu untuk pintasan keyboard"
 
 msgctxt "@label a setting that is on"
 msgid "On"
-msgstr "Activé"
+msgstr "Aktif"
 
 msgctxt "@label a setting that is off"
 msgid "Off"
-msgstr "Désactivé"
+msgstr "Mati"
 
 msgid "Keyboard shortcut for sticky keys"
-msgstr "Raccourci clavier des touches rémanentes"
+msgstr "Pintasan keyboard untuk tombol lengket"
 
 msgid "Press the Shift key five times to turn sticky keys on or off"
-msgstr "Appuyez cinq fois sur Maj pour activer ou désactiver les touches rémanentes"
+msgstr "Tekan tombol Shoft lima kali untuk menyalakan/mematikan tombol lengkat"
 
 msgid "Lock shortcut keys when pressed twice in a row"
-msgstr "Verrouiller les touches de raccourci quand on appuie deux fois de suite"
+msgstr "Kunci tombol pintasa ketika ditekan dua kali beturut-turut"
 
 msgid "Turn off sticky keys when two keys are pressed at the same time"
-msgstr "Désactiver les touches rémanentes quand deux touches sont pressées en même temps"
+msgstr "Matikan kunci lengket ketika dua tombol ditekan bersamaan"
 
 msgid "Play a sound when shortcut keys are pressed and released"
-msgstr "Émettre un son quand les touches de raccourci sont pressées et relâchées"
+msgstr "Bunyikan suara kerika tombol pintasan ditekan dan dilepas"
 
 msgid "Filter keys"
-msgstr "Touches filtres"
+msgstr "Tombol filter"
 
 msgid "Ignore brief or repeated keystrokes"
-msgstr "Ignorer les frappes brèves ou répétées"
+msgstr "Abaikan tombol yang ditekan singkat atau berulang"
 
 msgid "Ignore quick keystrokes"
-msgstr "Ignorer les frappes rapides"
+msgstr "Abaikan penekanan tombol cepat"
 
 msgid "A key counts only when it is held down for a moment"
-msgstr "Une touche ne compte que si elle est maintenue un instant"
+msgstr "Hitungan tombol hanya kerika ditahan untuk sesaat"
 
 msgid "Ignore repeated keystrokes"
-msgstr "Ignorer les frappes répétées"
+msgstr "Abaikan penekanan berulang"
 
 msgid "A key pressed again right away counts once"
-msgstr "Une touche pressée de nouveau aussitôt ne compte qu'une fois"
+msgstr "Tombol yang ditekan kembali secepatnya terhitung satu"
 
 msgid "Toggle keys"
-msgstr "Touches bascules"
+msgstr "Tombol alih"
 
 msgid "Play a sound whenever you press Caps lock, Num lock or Scroll lock"
-msgstr "Émettre un son quand vous appuyez sur Verr. Maj, Verr. Num ou Arrêt défil"
+msgstr "Mainkan suara ketika Anda menekan tombol Caps lock, Num lock, atau Scroll lock"
 
 msgid "On-screen keyboard"
-msgstr "Clavier visuel"
+msgstr "Keyboard virtual"
 
 msgid "Type with the mouse or a touch screen"
-msgstr "Taper avec la souris ou un écran tactile"
+msgstr "Ketik dengan mouse atau sentuh"
 
 msgid "No on-screen keyboard is set up on this PC"
-msgstr "Aucun clavier visuel n'est configuré sur ce PC"
+msgstr "Tidak ada keyboard virtual disiapkan untuk komputer ini"
 
 msgid "Typing"
-msgstr "Saisie"
+msgstr "Mengetik"
 
 msgid "Keyboard layouts and key repeat"
-msgstr "Dispositions du clavier et répétition des touches"
+msgstr "Tata letak keyboard dan tombol berulang"
 
 msgctxt "@title settings page"
 msgid "Magnifier"
-msgstr "Loupe"
+msgstr "Kaca pembesar"
 
 msgid "Magnifier"
-msgstr "Loupe"
+msgstr "Kaca pembesar"
 
 msgid "Press the Windows key + Plus (+) to zoom in, and the Windows key + Minus (-) to zoom out"
-msgstr "Appuyez sur la touche Windows + Plus (+) pour zoomer, et sur la touche Windows + Moins (-) pour dézoomer"
+msgstr "Tekan tombol Windows + Plus (+) untuk memperbesar, dan tombol Windows + Minus (-) untuk mengecilkan"
 
 msgid "View"
-msgstr "Affichage"
+msgstr "Lihat"
 
 msgid "Zoom the whole screen, or only a lens around the pointer"
-msgstr "Agrandir tout l'écran, ou seulement une lentille autour du pointeur"
+msgstr "Perbesar seluruh layar, atau hanya lensa disekitar penunjuk"
 
 msgctxt "@item magnifier view"
 msgid "Full screen"
-msgstr "Plein écran"
+msgstr "Layar penuh"
 
 msgctxt "@item magnifier view"
 msgid "Lens"
-msgstr "Lentille"
+msgstr "Lensa"
 
 msgid "Zoom increment"
-msgstr "Incrément du zoom"
+msgstr "Kenaikan perbesaran/perkecilan"
 
 msgid "How much the view grows each time you zoom in"
-msgstr "De combien la vue s'agrandit à chaque zoom"
+msgstr "Berapa banyak pertumbuhan pandangan ketika Anda memperbesar"
 
 msgid "What the magnified view follows"
-msgstr "Ce que suit la vue agrandie"
+msgstr "Apa yang tampilan kaca pembesar ikuti"
 
 msgid "The pointer, the keyboard and the text cursor"
-msgstr "Le pointeur, le clavier et le curseur de texte"
+msgstr "Penunjuk (pointer), keyboard, dan kursor teks"
 
 msgid "Follow the mouse pointer"
-msgstr "Suivre le pointeur de souris"
+msgstr "Mengikuti penunjuk mouse"
 
 msgid "Keep the mouse pointer"
-msgstr "Garder le pointeur de souris"
+msgstr "Pertahankan penunjuk mouse"
 
 msgid "In the center of the screen"
-msgstr "Au centre de l'écran"
+msgstr "Di tengah layar"
 
 msgid "Within the edges of the screen"
-msgstr "Dans les bords de l'écran"
+msgstr "Di dalam tepi layar"
 
 msgid "Where it would be on the whole screen"
-msgstr "Là où il serait sur l'écran entier"
+msgstr "Di mana itu seharusnya pada layar"
 
 msgid "Follow the keyboard focus"
-msgstr "Suivre le focus du clavier"
+msgstr "Ikuti fokus keyboard"
 
 msgid "Follow the text cursor"
-msgstr "Suivre le curseur de texte"
+msgstr "Ikuti kursor teks"
 
 msgid "Text size"
-msgstr "Taille du texte"
+msgstr "Ukuran teks"
 
 msgid "Make text bigger everywhere"
-msgstr "Agrandir le texte partout"
+msgstr "Buat teks lebih besar di manapun"
 
 msgctxt "@title settings page"
 msgid "Mouse"
-msgstr "Souris"
+msgstr "Mouse"
 
 msgid "Mouse keys"
-msgstr "Touches de souris"
+msgstr "Tombol mouse"
 
 msgid "Use the number pad to move the mouse pointer"
-msgstr "Utiliser le pavé numérique pour déplacer le pointeur de la souris"
+msgstr "Gunakan pad angka untuk menggerakkan penunjuk mouse"
 
 msgid "Mouse keys speed"
-msgstr "Vitesse des touches de souris"
+msgstr "Kecepatan tombol mouse"
 
 msgid "Mouse keys acceleration"
-msgstr "Accélération des touches de souris"
+msgstr "Akselerasi tombol mouse"
 
 msgid "How quickly the pointer reaches its top speed"
-msgstr "La rapidité avec laquelle le pointeur atteint sa vitesse maximale"
+msgstr "Seberapa cepat penunjuk mencapai kecepatan maksimalnya"
 
 msgid "Mouse pointer and touch"
-msgstr "Pointeur de souris et toucher"
+msgstr "Penunjuk mouse dan sentuh"
 
 msgid "Pointer style and size"
-msgstr "Style et taille du pointeur"
+msgstr "Gaya penunjuk dan ukuran"
 
 msgid "Mouse"
-msgstr "Souris"
+msgstr "Mouse"
 
 msgid "Buttons, pointer speed, scrolling"
-msgstr "Boutons, vitesse du pointeur, défilement"
+msgstr "Tombol, kecepatan penunjuk, dan pengguliran"
 
 msgctxt "@title settings page"
 msgid "Mouse pointer and touch"
-msgstr "Pointeur de souris et toucher"
+msgstr "Penunjuk mouse dan sentuh"
 
 msgid "Mouse pointer style"
-msgstr "Style du pointeur de souris"
+msgstr "Gaya penunjuk mouse"
 
 msgid "More styles are in the list"
-msgstr "D'autres styles sont dans la liste"
+msgstr "Gaya lainnya ada di daftar"
 
 msgid "Size"
-msgstr "Taille"
+msgstr "Ukuran"
 
 msgctxt "@label pointer size in pixels"
 msgid "%1 px"
 msgstr "%1 px"
 
 msgid "Shake the mouse pointer to find it"
-msgstr "Secouer le pointeur de souris pour le trouver"
+msgstr "Goyangkan penunjuk mouse Anda untuk mencobanya"
 
 msgid "The pointer grows for a moment when you move the mouse quickly back and forth"
-msgstr "Le pointeur grossit un instant quand vous agitez rapidement la souris"
+msgstr "Penunjik pertambah besar sebentar ketika Anda menggerakkan mouse secara cepat ke depan dan belakang"
 
 #: src/qml/pages/accessibility/MousePointerPage.qml
 msgid "Some apps that are already open change size after you restart them."
-msgstr "Certaines applications déjà ouvertes changent de taille après leur redémarrage."
+msgstr "Beberapa aplikasi yang sudah membuka perubahan ukuran setelah Anda mulai ulang."
 
 #: src/qml/pages/accessibility/MousePointerPage.qml
 msgid "Needs graphics acceleration, which is off now (safe graphics, or no graphics driver)."
-msgstr "Nécessite l'accélération graphique, désactivée en ce moment (mode graphique sans échec ou pas de pilote graphique)."
+msgstr "Membutuhkan akselerasi grafis, yang mana dimatikan sekarang (safe graphics atau tidak ada driver grafis)."
 
 msgid "Touchpad"
-msgstr "Pavé tactile"
+msgstr "Touchpad"
 
 msgid "Taps, gestures, scrolling"
-msgstr "Appuis, gestes, défilement"
+msgstr "Ketukan, gestur, dan guliran"
 
 msgctxt "@title settings page"
 msgid "Screen reader"
