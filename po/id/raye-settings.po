@@ -982,82 +982,82 @@ msgstr "Semua yang Raye periksa bekerja. Jika sesuatu masih tidak bekerja, mulai
 
 msgid "Problem fixed"
 msgid_plural "Problems fixed"
-msgstr[0] "Problème résolu"
-msgstr[1] "Problèmes résolus"
+msgstr[0] "Masalah teratasi"
+msgstr[1] "Masalah teratasi"
 
 msgid "Raye found a problem and fixed it."
 msgid_plural "Raye found %1 problems and fixed them."
-msgstr[0] "Raye a trouvé un problème et l'a résolu."
-msgstr[1] "Raye a trouvé %1 problèmes et les a résolus."
+msgstr[0] "Raye menemukan masalah dan sudah teratasi."
+msgstr[1] "Raye menemukan %1 masalah dan sudah teratasi semua."
 
 msgid "Some problems were fixed"
-msgstr "Certains problèmes ont été résolus"
+msgstr "Beberapa masalah teratasi"
 
 msgid "Raye fixed %1 of %2 problems. The list says what to try for the others."
-msgstr "Raye a résolu %1 problèmes sur %2. La liste indique quoi essayer pour les autres."
+msgstr "Raye mengatasi %1 dari %2 masalah. Daftar ini memuat solusi untuk dicoba pada yang lainnya."
 
 msgid "Raye couldn't fix the problem"
 msgid_plural "Raye couldn't fix the problems"
-msgstr[0] "Raye n'a pas pu résoudre le problème"
-msgstr[1] "Raye n'a pas pu résoudre les problèmes"
+msgstr[0] "Raye tidak bisa mengatasi masalah"
+msgstr[1] "Raye tidak bisa mengatasi masalah"
 
 msgid "The list says what to try next."
-msgstr "La liste indique quoi essayer ensuite."
+msgstr "Daftar ini memuat solusi untuk dicoba selanjutnya."
 
 msgid "Some fixes need root access."
-msgstr "Certaines corrections demandent l'accès root."
+msgstr "Beberapa penyelesaian memerlukan akses root."
 
 msgctxt "@info"
 msgid "This file is empty."
-msgstr "Ce fichier est vide."
+msgstr "File ini kosong."
 
 msgctxt "@info"
 msgid "This file is too big to be a VPN configuration."
-msgstr "Ce fichier est trop volumineux pour être une configuration VPN."
+msgstr "File ini terlalu besar untuk menjadi konfigurasi VPN."
 
 msgctxt "@info"
 msgid "This isn't a WireGuard configuration file. It has no [Interface] section."
-msgstr "Ce fichier n'est pas une configuration WireGuard. Il n'a pas de section [Interface]."
+msgstr "Ini bukanlah file konfigurasi Wireguard. File tersebut tidak punya bagian [Interface]."
 
 msgctxt "@info"
 msgid "The private key in this file isn't valid."
-msgstr "La clé privée de ce fichier n'est pas valide."
+msgstr "Kunci privat di dalam file ini tidak valid."
 
 msgctxt "@info"
 msgid "The address in this file isn't valid."
-msgstr "L'adresse de ce fichier n'est pas valide."
+msgstr "Alamat pada file ini tidak valid."
 
 msgctxt "@info"
 msgid "This file has no server ([Peer] section)."
-msgstr "Ce fichier n'a aucun serveur (section [Peer])."
+msgstr "File ini tidak mempunyai server (bagian [Peer])."
 
 msgctxt "@info"
 msgid "A server key in this file isn't valid."
-msgstr "Une clé de serveur de ce fichier n'est pas valide."
+msgstr "Kunci server di dalam file ini tidak valid."
 
 msgctxt "@info"
 msgid "The server address (Endpoint) in this file isn't valid."
-msgstr "L'adresse du serveur (Endpoint) de ce fichier n'est pas valide."
+msgstr "Alamat server (Endpoint) di dalam file ini tidak valid."
 
 msgctxt "@info"
 msgid "The AllowedIPs line in this file isn't valid."
-msgstr "La ligne AllowedIPs de ce fichier n'est pas valide."
+msgstr "Baris AllowedIPS di file ini tidak valid."
 
 msgctxt "@info"
 msgid "The DNS line in this file isn't valid."
-msgstr "La ligne DNS de ce fichier n'est pas valide."
+msgstr "Baris DNS di file ini tidak valid."
 
 msgctxt "@info"
 msgid "The ListenPort in this file isn't valid."
-msgstr "La valeur ListenPort de ce fichier n'est pas valide."
+msgstr "ListenPort di file ini tidak valid."
 
 msgctxt "@info"
 msgid "This file can't be used."
-msgstr "Ce fichier ne peut pas être utilisé."
+msgstr "File ini tidak bisa digunakan."
 
 msgctxt "@info VPN kind"
 msgid "Cisco compatible"
-msgstr "Compatible Cisco"
+msgstr "Kompatible dengan Cisco"
 
 msgctxt "@info VPN kind"
 msgid "VPN"
@@ -1065,51 +1065,51 @@ msgstr "VPN"
 
 msgctxt "@item VPN provider"
 msgid "WireGuard (.conf file)"
-msgstr "WireGuard (fichier .conf)"
+msgstr "WireGuard (file .conf)"
 
 msgctxt "@item VPN provider"
 msgid "OpenVPN (.ovpn file)"
-msgstr "OpenVPN (fichier .ovpn)"
+msgstr "OpenVPN (file .ovpn)"
 
 msgctxt "@item VPN provider"
 msgid "Cisco compatible (.pcf file)"
-msgstr "Compatible Cisco (fichier .pcf)"
+msgstr "Kompatibel dengan Cisco (file .pcf)"
 
 msgctxt "@info"
 msgid "This VPN is no longer saved on this PC."
-msgstr "Ce VPN n'est plus enregistré sur ce PC."
+msgstr "VPN ini tidak lagi tersimpan di komputer ini."
 
 msgctxt "@info"
 msgid "Your network is metered. Turn on \"Allow VPN over metered networks\" to connect."
-msgstr "Votre réseau est limité. Activez « Autoriser le VPN sur les réseaux limités » pour vous connecter."
+msgstr "Jaringan Anda menggunakan kuota. Nyalakan \"Izinkan VPN melalui jaringan terkuota\" untuk menghubungkan."
 
 msgctxt "@info"
 msgid "Can't connect to %1."
-msgstr "Impossible de se connecter à %1."
+msgstr "Tidak bisa terhubung ke %1."
 
 msgctxt "@info"
 msgid "Choose a file on this PC."
-msgstr "Choisissez un fichier sur ce PC."
+msgstr "Pilih file di komputer ini."
 
 msgctxt "@info"
 msgid "Raye can't read this file."
-msgstr "Raye ne peut pas lire ce fichier."
+msgstr "Raye tidak bisa membaca file ini."
 
 msgctxt "@info"
 msgid "Raye couldn't save this VPN. %1"
-msgstr "Raye n'a pas pu enregistrer ce VPN. %1"
+msgstr "Raye tidak bisa menyimpan VPN ini. %1"
 
 msgctxt "@info"
 msgid "This kind of VPN isn't installed."
-msgstr "Ce type de VPN n'est pas installé."
+msgstr "VPN jenis ini tidak terinstal."
 
 msgctxt "@info"
 msgid "This file couldn't be added. Check that it comes from your VPN provider."
-msgstr "Impossible d'ajouter ce fichier. Vérifiez qu'il provient de votre fournisseur VPN."
+msgstr "File ini tidak bisa ditambahkan. Periksa kembali kalau itu berasal dari penyedia VPN Anda."
 
 msgctxt "@info"
 msgid "This file couldn't be added."
-msgstr "Impossible d'ajouter ce fichier."
+msgstr "File ini tidak bisa ditambahkan."
 
 msgctxt "@info Wi-Fi band"
 msgid "6 GHz"
@@ -1125,11 +1125,11 @@ msgstr "2,4 GHz"
 
 msgctxt "@info Wi-Fi security"
 msgid "WPA2-Personal"
-msgstr "WPA2-Personnel"
+msgstr "WPA2-Personal"
 
 msgctxt "@info Wi-Fi security"
 msgid "WPA3-Personal"
-msgstr "WPA3-Personnel"
+msgstr "WPA3-Personal"
 
 msgctxt "@info Wi-Fi security"
 msgid "WPA2-Enterprise"
@@ -1141,19 +1141,19 @@ msgstr "WEP"
 
 msgctxt "@info Wi-Fi security"
 msgid "Enhanced Open"
-msgstr "Ouvert amélioré"
+msgstr "Terbuka ditingkatkan"
 
 msgctxt "@info Wi-Fi security"
 msgid "Open"
-msgstr "Ouvert"
+msgstr "Terbuka"
 
 msgctxt "@info"
 msgid "The password is incorrect."
-msgstr "Le mot de passe est incorrect."
+msgstr "Kata sandi salah."
 
 msgctxt "@info"
 msgid "Can't connect to this network."
-msgstr "Impossible de se connecter à ce réseau."
+msgstr "Tidak bisa terhubung ke jaringan ini."
 
 msgctxt "@label"
 msgid "SSID"
@@ -1161,397 +1161,397 @@ msgstr "SSID"
 
 msgctxt "@label"
 msgid "Security type"
-msgstr "Type de sécurité"
+msgstr "Jenis keamanan"
 
 msgctxt "@label"
 msgid "Network band"
-msgstr "Bande réseau"
+msgstr "Pita jaringan"
 
 msgctxt "@label"
 msgid "Network channel"
-msgstr "Canal réseau"
+msgstr "Saluran jaringan"
 
 msgctxt "@label"
 msgid "Link speed"
-msgstr "Vitesse de liaison"
+msgstr "Kecepatan tautan"
 
 msgctxt "@label"
 msgid "IPv4 address"
-msgstr "Adresse IPv4"
+msgstr "Alamat IPv4"
 
 msgctxt "@label"
 msgid "IPv6 address"
-msgstr "Adresse IPv6"
+msgstr "Alamat IPv6"
 
 msgctxt "@label"
 msgid "IPv4 DNS servers"
-msgstr "Serveurs DNS IPv4"
+msgstr "Server DNS IPv4"
 
 msgctxt "@label"
 msgid "Driver"
-msgstr "Pilote"
+msgstr "Driver"
 
 msgctxt "@label"
 msgid "Physical address (MAC)"
-msgstr "Adresse physique (MAC)"
+msgstr "Alamat fisik (MAC)"
 
 msgctxt "@info"
 msgid "This PC has no Wi-Fi adapter."
-msgstr "Ce PC n'a aucune carte Wi-Fi."
+msgstr "Komputer ini tidak memiliki adapter Wi-Fi."
 
 msgctxt "@info"
 msgid "This network is out of range."
-msgstr "Ce réseau est hors de portée."
+msgstr "Jaringan ini berada di luar jangkauan."
 
 msgctxt "@info"
 msgid "This network needs a sign-in that Raye can't set up here. Use More network adapter options."
-msgstr "Ce réseau demande une connexion que Raye ne peut pas configurer ici. Utilisez Plus d'options de carte réseau."
+msgstr "Jaringan ini membutuhkan masuk yang mana Raye tidak bisa siapkan di sini. Pilih Opsi adapter jaringan lainnya."
 
 msgctxt "@info"
 msgid "Enter a key of 5 or 13 characters, or 10 or 26 hexadecimal digits."
-msgstr "Entrez une clé de 5 ou 13 caractères, ou de 10 ou 26 chiffres hexadécimaux."
+msgstr "Masukan kunci dari 5 atau 13 karakter, atau 10 atau 26 angka heksadesimal."
 
 msgctxt "@info"
 msgid "The password must be 8 to 63 characters."
-msgstr "Le mot de passe doit contenir de 8 à 63 caractères."
+msgstr "Kata sandi harus terdiri dari 8 hingga 63 karakter."
 
 msgctxt "@label kind of account"
 msgid "Sudo user"
-msgstr "Utilisateur sudo"
+msgstr "Pengguna Sudo"
 
 msgid "Settings"
-msgstr "Paramètres"
+msgstr "Pengaturan"
 
 msgid "Settings for Raye Linux"
-msgstr "Paramètres de Raye Linux"
+msgstr "Pengaturan untuk Raye Linux"
 
 msgid "Settings page to open"
-msgstr "Page de paramètres à ouvrir"
+msgstr "Halaman Pengaturan untuk dibuka"
 
 msgid "page"
-msgstr "page"
+msgstr "halaman"
 
 msgid "Settings page to open, as a page name or a settings: address"
-msgstr "Page de paramètres à ouvrir, sous forme de nom de page ou d'adresse settings:"
+msgstr "Halaman Pengaturan untuk dibuka, sebagai nama halaman atau pengaturan: alamat"
 
 msgid "This settings page could not be found."
-msgstr "Cette page de paramètres est introuvable."
+msgstr "Halaman pengaturan tidak di temukan."
 
 msgid "This part of Settings is not installed."
-msgstr "Cette partie des Paramètres n'est pas installée."
+msgstr "Bagian Pengaturan ini tidak terinstal."
 
 msgctxt "@label size of a disk"
 msgid "%1 TB"
-msgstr "%1 To"
+msgstr "%1 TB"
 
 msgctxt "@label size of a disk or memory"
 msgid "%1 GB"
-msgstr "%1 Go"
+msgstr "%1 GB"
 
 msgctxt "@label disk space"
 msgid "%1 free of %2"
-msgstr "%1 libres sur %2"
+msgstr "%1 bebas dari %2"
 
 msgctxt "@label name of a theme"
 msgid "Raye Night"
-msgstr "Raye Nuit"
+msgstr "Raye Night"
 
 msgctxt "@label name of a theme"
 msgid "Raye Day"
-msgstr "Raye Jour"
+msgstr "Raye Day"
 
 msgid "Drivers"
-msgstr "Pilotes"
+msgstr "Driver"
 
 msgid "Graphics card"
-msgstr "Carte graphique"
+msgstr "Kartu grafis"
 
 msgid "Extra drivers"
-msgstr "Pilotes supplémentaires"
+msgstr "Driver tambahan"
 
 msgid "Raye has not looked yet. It does as soon as the computer is online."
-msgstr "Raye n'a pas encore cherché. Il le fait dès que l'ordinateur est en ligne."
+msgstr "Raye belum mencarinya. Raye akan mencari segera setalah online."
 
 msgid "Installed: %1"
-msgstr "Installé : %1"
+msgstr "Terinstal : %1"
 
 msgid "A driver exists but is not signed for Secure Boot, so it was left out."
-msgstr "Un pilote existe, mais il n'est pas signé pour le démarrage sécurisé : il n'a donc pas été installé."
+msgstr "Sebuah driver eksis namun tidak digunakan untuk Secure Boot, jadi itu tidak digunakan."
 
 msgid "Nothing extra is needed: everything works with the drivers Raye ships."
-msgstr "Rien de plus n'est nécessaire : tout fonctionne avec les pilotes fournis avec Raye."
+msgstr "Tidak ada hal ekstra diperlukan: semuanya bekerja dengan driver bawaan Raye."
 
 msgid "Look for drivers"
-msgstr "Rechercher des pilotes"
+msgstr "Cari driver"
 
 msgid "Kernel"
-msgstr "Noyau"
+msgstr "Kernel"
 
 msgid "Raye kernel"
-msgstr "Noyau Raye"
+msgstr "Kernel Raye"
 
 msgid "Working…"
-msgstr "En cours…"
+msgstr "Bekerja…"
 
 msgid "In use. Raye uses its own kernel, signed for Secure Boot."
-msgstr "En cours d'utilisation. Raye utilise son propre noyau, signé pour le démarrage sécurisé."
+msgstr "Dalam penggunaan. Raye memakai kernelnya sendiri, terdaftar untuk Secure Boot."
 
 msgid "Ready. Restart to start using it."
-msgstr "Prêt. Redémarrez pour commencer à l'utiliser."
+msgstr "Siap. Mulai ulang untuk mulai menggunakannya."
 
 msgid "Restart to finish. A blue screen asks to enroll the Raye key: press a key, choose Enroll MOK, Continue, Yes, then type the code below."
-msgstr "Redémarrez pour terminer. Un écran bleu demande d'inscrire la clé Raye : appuyez sur une touche, choisissez Enroll MOK, Continue, Yes, puis tapez le code ci-dessous."
+msgstr "Mulai ulang untuk menyelesaikan. Layar biru menanyakan untuk daftar kunci Raye: tekan tombol apa saja, pilih daftar MOK (Enroll MOK), lalu Lanjutkan (Continue), lalu Ya (Yes), dan ketik kode ini."
 
 msgid "Installed. Restart to try it: this one time the disk asks for its password, then it opens by itself again."
-msgstr "Installé. Redémarrez pour l'essayer : cette fois seulement, le disque demande son mot de passe, puis il s'ouvre de nouveau tout seul."
+msgstr "Terinstal. Mulai ulang untuk mencoba: kali ini disk akan meminta kata sandi, lalu terbuka dengan sendirinya lagi."
 
 msgid "Installed. Restart to try it. If it does not start, the standard kernel comes back by itself."
-msgstr "Installé. Redémarrez pour l'essayer. S'il ne démarre pas, le noyau standard revient tout seul."
+msgstr "Terinstal. Restart untuk mencoba. Jika tidak dimulai, kernel standar kembali lagi dengan sendirinya."
 
 msgid "The Raye kernel did not start on this computer, so the standard kernel stayed in use. Nothing was lost."
-msgstr "Le noyau Raye n'a pas démarré sur cet ordinateur, le noyau standard est donc resté en service. Rien n'a été perdu."
+msgstr "Kernel Raye tidak dimulai di komputer ini, jadi kernel standar kembali digunakan. Tidak ada yang hilang."
 
 msgid "Not available yet with NVIDIA graphics: the NVIDIA driver only works with the standard kernel for now."
-msgstr "Pas encore disponible avec une carte graphique NVIDIA : pour l'instant, le pilote NVIDIA fonctionne seulement avec le noyau standard."
+msgstr "Belum tersedia untuk kartu NVIDIA: driver NVIDIA hanya bekerja dengan kernel standar untuk sekarang."
 
 msgid "Optional. The same kernel with the Raye crash screen. Using it with Secure Boot takes one restart to enroll the Raye key."
-msgstr "Facultatif. Le même noyau, avec l'écran d'erreur de Raye. Avec le démarrage sécurisé, il faut un redémarrage pour inscrire la clé Raye."
+msgstr "Opsional. Kernel sama dengan layar crash Raye. Memakainya dengan Secure Boot memakan satu mulai ulang untuk mendaftarkan kunci Raye."
 
 msgid "Use the Raye kernel"
-msgstr "Utiliser le noyau Raye"
+msgstr "Gunakan kernel Raye"
 
 msgid "Try again"
-msgstr "Réessayer"
+msgstr "Coba lagi"
 
 msgid "Go back to the standard kernel"
-msgstr "Revenir au noyau standard"
+msgstr "Kembali ke kernel standar"
 
 msgid "Gaming"
-msgstr "Jeux"
+msgstr "Gaming"
 
 msgid "Game mode"
-msgstr "Mode Jeu"
+msgstr "Mode game"
 
 msgid "Installed. Games that ask for it get the whole computer while they run, and updates wait until you finish."
-msgstr "Installé. Les jeux qui le demandent disposent de tout l'ordinateur pendant qu'ils tournent, et les mises à jour attendent que vous ayez terminé."
+msgstr "Terinstal. Game yang memintanya mendapat seluruh komputer ketika berjalan, dan pembaruan menunggu hingga Anda selesai."
 
 msgid "Not installed."
-msgstr "Non installé."
+msgstr "Tidak terinstal."
 
 msgid "Frame rate overlay"
-msgstr "Affichage des images par seconde"
+msgstr "Tampilan laju bingkai"
 
 msgid "Shows frames per second and temperatures in every game. Applies from your next login."
-msgstr "Affiche les images par seconde et les températures dans tous les jeux. S'applique à partir de votre prochaine connexion."
+msgstr "Menunjukkan bingkai per detik dan suhu di setiap game. Teraplikasikan di masuk selanjutnya."
 
 msgid "Windows programs"
-msgstr "Programmes Windows"
+msgstr "Program Windows"
 
 msgid "Double-click a .exe or .msi file to open it. Each program gets its own space, listed here."
-msgstr "Double-cliquez sur un fichier .exe ou .msi pour l'ouvrir. Chaque programme dispose de son propre espace, indiqué ici."
+msgstr "Klik dua kali file .exe atau .msi untuk membukanya. Setiap program mendapat ruangnya sendiri, didaftar di sini."
 
 msgid "Each Windows program you opened has its own space. Removing one deletes that program and its settings."
-msgstr "Chaque programme Windows que vous avez ouvert a son propre espace. En supprimer un efface ce programme et ses paramètres."
+msgstr "Setiap program Windows yang Anda buka memiliki ruangnya sendiri. Menghapus sati juga menghapus program dan pengaturannya."
 
 msgid "Windows program"
-msgstr "Programme Windows"
+msgstr "Program Windows"
 
 msgid "Remove"
-msgstr "Supprimer"
+msgstr "Hapus"
 
 msgctxt "@action:button show the list of categories"
 msgid "Open navigation"
-msgstr "Ouvrir la navigation"
+msgstr "Buka navigasi"
 
 msgid "This page is on its way."
-msgstr "Cette page arrive bientôt."
+msgstr "Halaman ini sedang disiapkan."
 
 msgid "This page is on its way. It will be here in the next update."
-msgstr "Cette page arrive bientôt. Elle sera disponible dans la prochaine mise à jour."
+msgstr "Halaman ini sedang disiapkan. Akan siap setelah pembaruan selanjutnya."
 
 msgid "Never checked"
-msgstr "Aucune vérification pour l'instant"
+msgstr "Tidak pernah diperiksa"
 
 msgid "Last checked: %1"
-msgstr "Dernière vérification : %1"
+msgstr "Terakhir diperiksa : %1"
 
 msgid "Raye Update"
-msgstr "Raye Update"
+msgstr "Pembaruan Raye"
 
 msgid "Updates are paused"
-msgstr "Les mises à jour sont suspendues"
+msgstr "Pembaruan dijeda"
 
 msgid "Restart to finish updating"
-msgstr "Redémarrer pour terminer la mise à jour"
+msgstr "Mulai ulang untuk menyelesaikan pembaruan"
 
 msgid "One update is ready"
 msgid_plural "%1 updates are ready"
-msgstr[0] "Une mise à jour est prête"
-msgstr[1] "%1 mises à jour sont prêtes"
+msgstr[0] "Satu pembaruan siap"
+msgstr[1] "%1 pembaruan siap"
 
 msgid "Downloading updates…"
-msgstr "Téléchargement des mises à jour…"
+msgstr "Mengunduh pembaruan…"
 
 msgid "Checking for updates…"
-msgstr "Recherche de mises à jour…"
+msgstr "Memeriksa pembaruan…"
 
 msgid "One update waiting"
 msgid_plural "%1 updates waiting"
-msgstr[0] "Une mise à jour en attente"
-msgstr[1] "%1 mises à jour en attente"
+msgstr[0] "Satu pembaruan menunggu"
+msgstr[1] "%1 pembaruan menunggu"
 
 msgid "Updates could not be checked"
-msgstr "Impossible de rechercher les mises à jour"
+msgstr "Pembaruan tidak bisa diperiksa"
 
 msgid "One update available"
 msgid_plural "%1 updates available"
-msgstr[0] "Une mise à jour disponible"
-msgstr[1] "%1 mises à jour disponibles"
+msgstr[0] "Satu pembaruan tersedia"
+msgstr[1] "%1 pembaruan tersedia"
 
 msgid "You're up to date"
-msgstr "Vous êtes à jour"
+msgstr "Komputer Anda sudah terbarukan"
 
 msgid "Until %1. Security fixes still install."
-msgstr "Jusqu'au %1. Les correctifs de sécurité s'installent quand même."
+msgstr "Hingga %1. Perbaikan kemananan masih menginstal."
 
 msgid "Some updates were installed and need a restart to finish."
-msgstr "Des mises à jour ont été installées et demandent un redémarrage."
+msgstr "Beberapa pembaruan sudah terinstal dan memerlukan mulai ulang untuk selesai."
 
 msgid "They will be installed when you restart."
-msgstr "Elles seront installées au redémarrage."
+msgstr "Mereka akan diinstal ketika Anda memulai ulang."
 
 msgid "Waiting until the computer is plugged in."
-msgstr "En attente du branchement de l'ordinateur sur secteur."
+msgstr "Menunggu sampai komputer tercolok."
 
 msgid "Waiting for a connection that is not metered."
-msgstr "En attente d'une connexion non limitée."
+msgstr "Menunggu jaringan yang tidak terkuota."
 
 msgid "Waiting until you finish playing."
-msgstr "En attente de la fin de votre partie."
+msgstr "Menunggu hingga Anda selesai bermain."
 
 msgid "Restart now"
-msgstr "Redémarrer maintenant"
+msgstr "Mulai ulang sekarang"
 
 msgid "Resume updates"
-msgstr "Reprendre les mises à jour"
+msgstr "Lanjutkan pembaruan"
 
 msgid "Check for updates"
-msgstr "Rechercher des mises à jour"
+msgstr "Periksa pembaruan"
 
 msgid "The updates weren't set up because the password wasn't entered. Try again."
-msgstr "Les mises à jour n'ont pas été préparées, car le mot de passe n'a pas été saisi. Réessayez."
+msgstr "Pembaruan tidak disiapkan karena kata sandi tidak dimasukan. Coba lagi."
 
 msgid "The updates couldn't be set up to install. Your PC wasn't restarted. Try again later."
-msgstr "Impossible de préparer l'installation des mises à jour. Votre PC n'a pas redémarré. Réessayez plus tard."
+msgstr "Pembaruan tidak bisa disiapkan untuk diinstal. Komputer Anda belum dimulai ulang. Coba lagi nanti."
 
 msgid "Your PC couldn't be restarted. Save your work and restart it from Start."
-msgstr "Impossible de redémarrer votre PC. Enregistrez votre travail et redémarrez-le depuis Démarrer."
+msgstr "Komputer Anda belum dimulai uland. Simpan pekerjaan Anda dan mulai ulang dari menu Start."
 
 msgid "Pause updates"
-msgstr "Suspendre les mises à jour"
+msgstr "Jeda pembaruan"
 
 msgid "Nothing is checked or downloaded while paused. Security fixes still install."
-msgstr "Rien n'est vérifié ni téléchargé pendant la suspension. Les correctifs de sécurité s'installent quand même."
+msgstr "Tidak ada yang diperiksa atau diunduh selama dijeda. Perbaikan keamanan masih diinstal."
 
 msgid "1 week"
-msgstr "1 semaine"
+msgstr "1 minggu"
 
 msgid "2 weeks"
-msgstr "2 semaines"
+msgstr "2 minggu"
 
 msgid "3 weeks"
-msgstr "3 semaines"
+msgstr "3 minggu"
 
 msgid "4 weeks"
-msgstr "4 semaines"
+msgstr "4 minggu"
 
 msgid "5 weeks"
-msgstr "5 semaines"
+msgstr "5 minggu"
 
 msgid "Pause"
-msgstr "Suspendre"
+msgstr "Jeda"
 
 msgid "What will be updated"
-msgstr "Ce qui sera mis à jour"
+msgstr "Apa yang akan diperbarui"
 
 msgid "…and %1 more"
-msgstr "…et %1 de plus"
+msgstr "…dan %1 lagi"
 
 msgctxt "@title card on the launch screen"
 msgid "Bluetooth devices"
-msgstr "Appareils Bluetooth"
+msgstr "Perangkat Bluetooth"
 
 msgctxt "@info a Bluetooth device"
 msgid "Connected"
-msgstr "Connecté"
+msgstr "Terhubung"
 
 msgctxt "@info a Bluetooth device"
 msgid "Not connected"
-msgstr "Non connecté"
+msgstr "Tidak terhubung"
 
 msgctxt "@info battery level"
 msgid "%1%"
-msgstr "%1 %"
+msgstr "%1%"
 
 msgid "No devices yet."
-msgstr "Aucun appareil pour l'instant."
+msgstr "Belum ada perangkat."
 
 msgctxt "@action:button opens Bluetooth & devices"
 msgid "View all"
-msgstr "Tout afficher"
+msgstr "Tampilkan semua"
 
 msgctxt "@action:button"
 msgid "Add device"
-msgstr "Ajouter un appareil"
+msgstr "Tambahkan perangkat"
 
 msgid "Nothing to set here on this PC"
-msgstr "Rien à régler ici sur ce PC"
+msgstr "Tidak ada yang perlu diatur di komputer ini"
 
 msgid "This computer has no device for the pages of this category."
-msgstr "Cet ordinateur n'a aucun appareil pour les pages de cette catégorie."
+msgstr " Komputer ini tidak punya perangkat untuk halaman dari kategori ini."
 
 msgctxt "@action:button menu of a card"
 msgid "More options for %1"
-msgstr "Plus d'options pour %1"
+msgstr "Opsi tambahan untuk %1"
 
 msgctxt "@action:inmenu"
 msgid "Hide this card"
-msgstr "Masquer cette carte"
+msgstr "Sembunyikan kartu ini"
 
 msgctxt "@title card on the launch screen"
 msgid "Your device"
-msgstr "Votre appareil"
+msgstr "Perangkat Anda"
 
 msgctxt "@label no model name known"
 msgid "This PC"
-msgstr "Ce PC"
+msgstr "Komputer ini"
 
 msgctxt "@action:button opens System > About"
 msgid "View details"
-msgstr "Afficher les détails"
+msgstr "Tampilkan detail"
 
 msgctxt "@title card on the launch screen"
 msgid "Make it yours"
-msgstr "Personnalisez-le"
+msgstr "Personalisasikan"
 
 msgctxt "@action:button opens Personalization"
 msgid "Browse colors and backgrounds"
-msgstr "Parcourir les couleurs et les arrière-plans"
+msgstr "Telusuri warna dan latar belakang"
 
 msgctxt "@title the launch screen of Settings"
 msgid "Home"
-msgstr "Accueil"
+msgstr "Beranda"
 
 msgctxt "@title:window"
 msgid "Restart now?"
-msgstr "Redémarrer maintenant ?"
+msgstr "Mulai ulang sekarang?"
 
 msgid "Save your work first. Raye installs the updates while it restarts."
-msgstr "Enregistrez d'abord votre travail. Raye installe les mises à jour pendant le redémarrage."
+msgstr "Simpan pekerjaan Anda. Raye menginstal pembaruan selama memulai ulang."
 
 msgctxt "@action:button"
 msgid "Restart now"
-msgstr "Redémarrer maintenant"
+msgstr "Mulai ulang sekarang"
 
 msgctxt "@action:button"
 msgid "Not now"
